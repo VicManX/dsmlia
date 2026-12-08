@@ -21,6 +21,7 @@ los apuntes, las tareas, los datos y el código reutilizable del curso.
 | 05 | Machine Learning Supervisado (clasificación, validación cruzada, desbalance) | [week_05](sessions/week_05/) | [assignment_05](assignments/assignment_05/) | En curso |
 | 06 | Machine Learning No Supervisado (clustering, PCA, segmentación RFM) | [week_06](sessions/week_06/) | — | En curso |
 | 07 | Deep Learning e IA Avanzada (redes neuronales, CNN, RNN/LSTM, Keras) | [week_07](sessions/week_07/) | [assignment_07](assignments/assignment_07/) | En curso |
+| 08 | Procesamiento del Lenguaje Natural y LLMs (embeddings, Transformers, RAG) | [week_08](sessions/week_08/) | — | En curso |
 
 Estados sugeridos: `Pendiente`, `En curso` y `Completado`.
 
