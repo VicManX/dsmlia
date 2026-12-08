@@ -20,6 +20,7 @@ los apuntes, las tareas, los datos y el código reutilizable del curso.
 | 04 | Visualización de Datos y Storytelling (Power BI, Plotly, Streamlit) | [week_04](sessions/week_04/) | [assignment_04](assignments/assignment_04/) | En curso |
 | 05 | Machine Learning Supervisado (clasificación, validación cruzada, desbalance) | [week_05](sessions/week_05/) | [assignment_05](assignments/assignment_05/) | En curso |
 | 06 | Machine Learning No Supervisado (clustering, PCA, segmentación RFM) | [week_06](sessions/week_06/) | — | En curso |
+| 07 | Deep Learning e IA Avanzada (redes neuronales, CNN, RNN/LSTM, Keras) | [week_07](sessions/week_07/) | [assignment_07](assignments/assignment_07/) | En curso |
 
 Estados sugeridos: `Pendiente`, `En curso` y `Completado`.
 

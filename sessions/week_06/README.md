@@ -47,7 +47,7 @@ segmentos conocidos para poder medir (con el índice de Rand ajustado, ARI) qué
 tanto recupera cada técnica; luego se usan solo las métricas internas, como en
 un caso real.
 
-Esta semana **no tiene tarea**; la siguiente entrega es la [tarea 07](../../assignments/).
+Esta semana **no tiene tarea**; la siguiente entrega es la [tarea 07](../../assignments/assignment_07/).
 
 ## Temas
 
