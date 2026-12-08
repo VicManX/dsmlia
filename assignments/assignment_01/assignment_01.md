@@ -6,7 +6,7 @@
 
 PDE en Data Science, Machine Learning e Inteligencia Artificial
 
-**Tarea 01** — Sesión 01: Introducción a Data Science y Business Analytics
+**Tarea 01** / Sesión 01: Introducción a Data Science y Business Analytics
 
 **Autor:** Victor Porras
 
@@ -34,7 +34,7 @@ Seleccioné las tendencias aplicando tres criterios:
 2. **Impacto en el trabajo con datos.** Cambian la forma en que se recolectan, preparan, modelan o despliegan los datos; es decir, afectan alguna fase de la metodología CRISP-DM.
 3. **Aplicabilidad local.** Pueden adoptarse en sectores relevantes para el Perú, como banca, retail, agroindustria, minería y sector público.
 
-Mi fuente principal es el reporte *Top Strategic Technology Trends for 2027* de Gartner, publicado el 20 de octubre de 2026, que agrupa diez tendencias en tres ejes: aprovechar la frontera no textual de la IA, gobernar la plataforma de agentes autónomos y diseñar una agilidad duradera (Bednarz, 2026). Las cifras de Gartner que cito en este informe las tomé de la cobertura de Bednarz (2026) para Network World, y las contrasté con las predicciones de Ferrer (2026) y Korolov (2026). Además, respaldo cada tendencia con uno o dos artículos de investigación publicados en arXiv que presentan la técnica que la hace posible. Los conceptos de ML e IA los tomo del material de la sesión 01 (Rodríguez, 2026).
+Mi fuente principal es el reporte *Top Strategic Technology Trends for 2027* de Gartner, publicado el 20 de octubre de 2026, que agrupa diez tendencias en tres ejes: aprovechar la frontera no textual de la IA, gobernar la plataforma de agentes autónomos y diseñar una agilidad duradera (Bednarz, 2026). Las cifras de Gartner que cito en este informe las tomé de la cobertura de Bednarz (2026) para Network World, y las contrasté con las predicciones de Ferrer (2026) y Korolov (2026). Respaldo también cada tendencia con uno o dos artículos de investigación publicados en arXiv que presentan la técnica que la hace posible. Los conceptos de ML e IA los tomo del material de la sesión 01 (Rodríguez, 2026).
 
 ## 3. Resumen de tendencias
 
@@ -52,13 +52,13 @@ Mi fuente principal es el reporte *Top Strategic Technology Trends for 2027* de 
 
 ### 4.1. Agentes de IA en producción
 
-**Descripción.** Un agente de IA no se limita a responder preguntas: recibe un objetivo, lo divide en pasos, usa herramientas (bases de datos, API, hojas de cálculo) y ejecuta acciones con poca intervención humana. La base técnica de este comportamiento es el patrón ReAct, que intercala el razonamiento del modelo de lenguaje con acciones sobre herramientas externas y observa el resultado antes de decidir el siguiente paso (Yao et al., 2022). Varios agentes pueden colaborar, cada uno con un rol definido, en lo que se conoce como sistemas multiagente.
+**Descripción.** Un agente de IA recibe un objetivo, lo divide en pasos, usa herramientas (bases de datos, API, hojas de cálculo) y ejecuta acciones con poca intervención humana, en lugar de limitarse a responder preguntas como un chatbot. La base técnica de este comportamiento es el patrón ReAct, que intercala el razonamiento del modelo de lenguaje con acciones sobre herramientas externas y observa el resultado antes de decidir el siguiente paso (Yao et al., 2022). Varios agentes pueden colaborar, cada uno con un rol definido, en lo que se conoce como sistemas multiagente.
 
 **Justificación.** En 2025 y 2026 la mayoría de los agentes se quedó en fase piloto, principalmente por la dificultad de integrarlos con los sistemas de la empresa. Estándares de conexión como el *Model Context Protocol* (MCP) y las plataformas de agentes de los grandes proveedores reducen ese obstáculo. Korolov (2026) coincide en que la IA agéntica pasará de pilotos a producción, y Gartner dedica a este tema uno de los tres ejes de su reporte 2027, *gobernar la plataforma de agentes autónomos* (Bednarz, 2026). Por ello, considero que 2027 será el año en que los agentes pasen de demostraciones a procesos medidos con indicadores de negocio.
 
 **Caso de uso.** En un banco, un agente de cobranzas revisa la mora del día, segmenta a los clientes según su riesgo de impago, redacta mensajes personalizados por WhatsApp, agenda llamadas para los casos críticos y registra los resultados en el CRM. Un analista humano solo aprueba las excepciones.
 
-**Relación con ML/IA.** El agente combina un modelo de lenguaje de gran tamaño (LLM), que entiende y redacta, con modelos clásicos de ML: la segmentación es un problema de *clustering* (aprendizaje no supervisado) y el riesgo de impago es un problema de clasificación (aprendizaje supervisado). Representa el nivel más alto de madurez analítica descrito en el curso, la optimización: el sistema no solo predice, sino que actúa sobre la predicción.
+**Relación con ML/IA.** El agente combina un modelo de lenguaje de gran tamaño (LLM), que entiende y redacta, con modelos clásicos de ML: la segmentación es un problema de *clustering* (aprendizaje no supervisado) y el riesgo de impago es un problema de clasificación (aprendizaje supervisado). Representa el nivel más alto de madurez analítica descrito en el curso, la optimización, porque el sistema predice y además actúa sobre la predicción.
 
 ### 4.2. Modelos pequeños y especializados (SLM)
 
@@ -94,7 +94,7 @@ Mi fuente principal es el reporte *Top Strategic Technology Trends for 2027* de 
 
 **Descripción.** Consiste en preparar los datos de la empresa para que la IA los interprete correctamente: catálogos, definiciones de negocio comunes (capa semántica), grafos de conocimiento y plataformas que entregan el contexto adecuado a los modelos y agentes. Gartner denomina a estas últimas *AI context platforms* (Bednarz, 2026).
 
-**Justificación.** Con modelos cada vez más parecidos entre proveedores, la ventaja competitiva reside en los datos propios. Gartner estima que para 2027 las organizaciones que prioricen la semántica en sus datos listos para IA aumentarán hasta en 80 % la precisión de la IA agéntica y reducirán sus costos hasta en 60 % (Bednarz, 2026). A mi criterio, el principio de "basura entra, basura sale" es hoy más vigente que nunca.
+**Justificación.** Con modelos cada vez más parecidos entre proveedores, la ventaja competitiva reside en los datos propios. Gartner estima que para 2027 las organizaciones que prioricen la semántica en sus datos listos para IA aumentarán hasta en 80 % la precisión de la IA agéntica y reducirán sus costos hasta en 60 % (Bednarz, 2026). A mi criterio, el principio de "basura entra, basura sale" sigue plenamente vigente con la IA generativa.
 
 **Caso de uso.** Una aseguradora define en una capa semántica qué significa "cliente activo", "siniestro" o "prima neta". Cuando un gerente pregunta a un asistente de IA cuál fue la siniestralidad del trimestre por región, el asistente usa esas definiciones y responde con la misma cifra que el reporte oficial de BI.
 
@@ -104,11 +104,11 @@ Mi fuente principal es el reporte *Top Strategic Technology Trends for 2027* de 
 
 **Descripción.** Es el conjunto de prácticas y herramientas que hacen confiable a la IA: inventario y documentación de modelos, por ejemplo mediante *model cards* que registran el uso previsto y el desempeño por grupos de población (Mitchell et al., 2018); monitoreo de su desempeño; explicabilidad; control de sesgos; y una identidad para cada agente que define qué puede hacer, con qué permisos y con registro de cada acción.
 
-**Justificación.** A mayor autonomía de la IA, mayor riesgo. Gartner advierte que para 2028 el 25 % de las brechas de seguridad empresariales se originará en el abuso de agentes de IA, por privilegios de máquina no gestionados y prácticas de credenciales heredadas (Bednarz, 2026). Korolov (2026) identifica a los "agentes en la sombra" como un riesgo de seguridad emergente. Además, regulaciones como la Ley de IA de la Unión Europea y la normativa peruana sobre IA exigen transparencia y gestión de riesgos. A mi criterio, sin gobierno no habrá adopción a escala, sobre todo en banca y sector público.
+**Justificación.** A mayor autonomía de la IA, mayor riesgo. Gartner advierte que para 2028 el 25 % de las brechas de seguridad empresariales se originará en el abuso de agentes de IA, por privilegios de máquina no gestionados y prácticas de credenciales heredadas (Bednarz, 2026). Korolov (2026) identifica a los "agentes en la sombra" como un riesgo de seguridad emergente. Las regulaciones, como la Ley de IA de la Unión Europea y la normativa peruana sobre IA, también exigen transparencia y gestión de riesgos. A mi criterio, sin gobierno no habrá adopción a escala, sobre todo en banca y sector público.
 
 **Caso de uso.** Un banco que aprueba créditos con un modelo de ML monitorea cada mes si el modelo empieza a degradarse porque la relación entre las variables y el incumplimiento cambió con el tiempo (*concept drift*; Lu et al., 2020), explica a cada cliente rechazado los factores principales de la decisión y mantiene un modelo retador (*challenger*) que compite con el vigente antes de reemplazarlo.
 
-**Relación con ML/IA.** Es la fase de despliegue y monitoreo de CRISP-DM y el esquema *champion–challenger* presentado en el curso. Se apoya en MLOps, en métricas de evaluación y en técnicas de explicabilidad de modelos.
+**Relación con ML/IA.** Es la fase de despliegue y monitoreo de CRISP-DM y el esquema *champion-challenger* presentado en el curso. Se apoya en MLOps, en métricas de evaluación y en técnicas de explicabilidad de modelos.
 
 ### 4.7. IA soberana y eficiente
 
