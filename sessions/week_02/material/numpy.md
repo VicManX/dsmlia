@@ -1,34 +1,32 @@
-# numpy
+# La librería NumPy
 
 > Transcripción literal de `numpy.pdf`.
 
-# La librería Numpy 
+NumPy es una librería de Python especializada en el cálculo numérico y el análisis de datos, especialmente para un gran volumen de datos. 
 
-<mark>NumPy es una librería de Python especializada en el cálculo numérico y el análisis de datos, especialmente para un gran</mark> volumen de datos. 
+Incorpora una nueva clase de objetos llamados **arrays** que permite representar colecciones de datos de un mismo tipo en varias dimensiones, y funciones muy eficientes para su manipulación. 
 
-<mark>Incorpora una nueva clase de objetos llamados</mark> **<mark>arrays</mark>** <mark>que permite representar colecciones de datos de un mismo tipo en varias dimensiones, y funciones muy eficientes para su</mark> manipulación. 
+## La clase de objetos `array`
 
-La clase de objetos <mark>`array`</mark> 
-
-<mark>Un array es una estructura de datos de un mismo tipo organizada en forma de tabla o cuadrícula de distintas</mark> dimensiones. 
+Un array es una estructura de datos de un mismo tipo organizada en forma de tabla o cuadrícula de distintas dimensiones. 
 
 Las dimensiones de un array también se conocen como **ejes** . 
 
 <img src="../figures/numpy/numpy_p0001-07.png" width="600" alt="numpy_p0001-07">
 
-## Creación de arrays 
+## Creación de arrays
 
 Para crear un array se utiliza la siguiente función de NumPy 
 
-<mark>`np.array(lista)` : Crea un array a partir de la lista o tupla</mark> <mark>`lista` y devuelve una referencia a él. El número de dimensiones del array dependerá de las listas o tuplas anidadas en</mark> <mark>`lista` :</mark> 
+`np.array(lista)` : Crea un array a partir de la lista o tupla `lista` y devuelve una referencia a él. El número de dimensiones del array dependerá de las listas o tuplas anidadas en `lista` : 
 
-- <mark>Para una lista de valores se crea un array de una dimensión, también conocido como</mark> **<mark>vector</mark>** <mark>.</mark> 
+- Para una lista de valores se crea un array de una dimensión, también conocido como **vector** . 
 
-- <mark>Para una lista de listas de valores se crea un array de dos dimensiones, también conocido como</mark> **<mark>matriz</mark>** <mark>.</mark> 
+- Para una lista de listas de valores se crea un array de dos dimensiones, también conocido como **matriz** . 
 
-- <mark>Para una lista de listas de listas de valores se crea un array de tres dimensiones, también conocido como</mark> **<mark>cubo</mark>** <mark>.</mark> 
+- Para una lista de listas de listas de valores se crea un array de tres dimensiones, también conocido como **cubo** . 
 
-- <mark>Y así sucesivamente. No hay límite en el número de dimensiones del array más allá de la memoria disponible en el sistema.</mark> 
+- Y así sucesivamente. No hay límite en el número de dimensiones del array más allá de la memoria disponible en el sistema. 
 
 Los elementos de la lista o tupla deben ser del mismo tipo. 
 
@@ -52,21 +50,21 @@ Los elementos de la lista o tupla deben ser del mismo tipo.
 Otras funciones útiles que permiten generar arrays son:
 ```
 
-<mark>`np.empty(dimensiones)` : Crea y devuelve una referencia a un array vacío con las dimensiones especificadas en la</mark> tupla <mark>`dimensiones`</mark> . 
+`np.empty(dimensiones)` : Crea y devuelve una referencia a un array vacío con las dimensiones especificadas en la tupla `dimensiones` . 
 
-<mark>`np.zeros(dimensiones)` : Crea y devuelve una referencia a un array con las dimensiones especificadas en la</mark> tupla <mark>`dimensiones`</mark> cuyos elementos son todos ceros. 
+`np.zeros(dimensiones)` : Crea y devuelve una referencia a un array con las dimensiones especificadas en la tupla `dimensiones` cuyos elementos son todos ceros. 
 
-<mark>`np.ones(dimensiones)` : Crea y devuelve una referencia a un array con las dimensiones especificadas en la</mark> tupla <mark>`dimensiones`</mark> cuyos elementos son todos unos. 
+`np.ones(dimensiones)` : Crea y devuelve una referencia a un array con las dimensiones especificadas en la tupla `dimensiones` cuyos elementos son todos unos. 
 
-<mark>`np.full(dimensiones, valor)` : Crea y devuelve una referencia a un array con las dimensiones especificadas en la</mark> tupla <mark>`dimensiones`</mark> cuyos elementos son todos <mark>`valor`</mark> . 
+`np.full(dimensiones, valor)` : Crea y devuelve una referencia a un array con las dimensiones especificadas en la tupla `dimensiones` cuyos elementos son todos `valor` . 
 
-<mark>`np.identity(n)` : Crea y devuelve una referencia a la matriz</mark> identidad de dimensión `n` . 
+`np.identity(n)` : Crea y devuelve una referencia a la matriz identidad de dimensión `n` . 
 
-<mark>`np.arange(inicio, fin, salto)` : Crea y devuelve una referencia a un array de una dimensión cuyos elementos son la secuencia desde</mark> <mark>`inicio` hasta</mark> <mark>`fin` tomando valores</mark> cada <mark>`salto` .</mark> 
+`np.arange(inicio, fin, salto)` : Crea y devuelve una referencia a un array de una dimensión cuyos elementos son la secuencia desde `inicio` hasta `fin` tomando valores cada `salto` . 
 
-<mark>`np.linspace(inicio, fin, n)` : Crea y devuelve una referencia a un array de una dimensión cuyos elementos son la</mark> secuencia de `n` valores equidistantes desde <mark>`inicio`</mark> hasta <mark>`fin` .</mark> 
+`np.linspace(inicio, fin, n)` : Crea y devuelve una referencia a un array de una dimensión cuyos elementos son la secuencia de `n` valores equidistantes desde `inicio` hasta `fin` . 
 
-<mark>`np.random.random(dimensiones)` : Crea y devuelve una referencia a un array con las dimensiones especificadas en la</mark> tupla <mark>`dimensiones`</mark> cuyos elementos son aleatorios. 
+`np.random.random(dimensiones)` : Crea y devuelve una referencia a un array con las dimensiones especificadas en la tupla `dimensiones` cuyos elementos son aleatorios. 
 
 ```
 >>> print(np.zeros(3,2))
@@ -82,23 +80,23 @@ Otras funciones útiles que permiten generar arrays son:
 [ 0.   2.5  5.   7.5 10. ]
 ```
 
-## Atributos de un array 
+## Atributos de un array
 
-<mark>Existen varios atributos y funciones que describen las</mark> características de un array. 
+Existen varios atributos y funciones que describen las características de un array. 
 
-<mark>`a.ndi`</mark> : Devuelve el número de dimensiones del array `a` . 
+`a.ndi` : Devuelve el número de dimensiones del array `a` . 
 
-<mark>`a.shape`</mark> : Devuelve una tupla con las dimensiones del array `a` . <mark>`a.size`</mark> : Devuelve el número de elementos del array `a` . 
+`a.shape` : Devuelve una tupla con las dimensiones del array `a` . `a.size` : Devuelve el número de elementos del array `a` . 
 
-<mark>`a.dtype` : Devuelve el tipo de datos de los elementos del</mark> array `a` . 
+`a.dtype` : Devuelve el tipo de datos de los elementos del array `a` . 
 
-Acceso a los elementos de un array 
+## Acceso a los elementos de un array
 
-<mark>Para acceder a los elementos contenidos en un array se usan índices al igual que para acceder a los elementos de una lista, pero indicando los índices de cada dimensión separados por</mark> comas. 
+Para acceder a los elementos contenidos en un array se usan índices al igual que para acceder a los elementos de una lista, pero indicando los índices de cada dimensión separados por comas. 
 
-<mark>Al igual que para listas, los índices de cada dimensión comienzn</mark> en 0. 
+Al igual que para listas, los índices de cada dimensión comienzn en 0. 
 
-<mark>También es posible obtener subarrays con el operador dos puntos</mark> <mark>`:` indicando el índice inicial y el siguiente al final para</mark> cada dimensión, de nuevo separados por comas. 
+También es posible obtener subarrays con el operador dos puntos `:` indicando el índice inicial y el siguiente al final para cada dimensión, de nuevo separados por comas. 
 
 ```
 >>> a = np.array([[1, 2, 3], [4, 5, 6]])
@@ -111,11 +109,11 @@ Acceso a los elementos de un array
  [4 5]]
 ```
 
-Filtrado de elementos de un array 
+## Filtrado de elementos de un array
 
-<mark>Una característica muy útil de los arrays es que es muy fácil obtener otro array con los elementos que cumplen una</mark> condición. 
+Una característica muy útil de los arrays es que es muy fácil obtener otro array con los elementos que cumplen una condición. 
 
-<mark>`a[condicion]` : Devuelve una lista con los elementos del</mark> array `a` que cumplen la condición <mark>`condicion` .</mark> 
+`a[condicion]` : Devuelve una lista con los elementos del array `a` que cumplen la condición `condicion` . 
 
 ```
 >>> a = np.array([[1, 2, 3], [4, 5, 6]])
@@ -125,13 +123,13 @@ Filtrado de elementos de un array
 [2 4]
 ```
 
-Operaciones matemáticas con arrays 
+## Operaciones matemáticas con arrays
 
-<mark>Existen dos formas de realizar operaciones matemáticas con</mark> arrays: a nivel de elemento y a nivel de array. 
+Existen dos formas de realizar operaciones matemáticas con arrays: a nivel de elemento y a nivel de array. 
 
-<mark>Las operaciones a nivel de elemento operan los elementos que ocupan la misma posición en dos arrays. Se necesitan, por tanto, dos arrays con las mismas dimensiones y el resultado es</mark> una array de la misma dimensión. 
+Las operaciones a nivel de elemento operan los elementos que ocupan la misma posición en dos arrays. Se necesitan, por tanto, dos arrays con las mismas dimensiones y el resultado es una array de la misma dimensión. 
 
-<mark>Los operadores mamemáticos</mark> <mark>`+` ,</mark> <mark>`-` ,</mark> <mark>`*` ,</mark> <mark>`/` ,</mark> <mark>`%` ,</mark> <mark>`**` se utilizan para la realizar suma, resta, producto, cociente, resto y potencia a</mark> nivel de elemento. 
+Los operadores mamemáticos `+` , `-` , `*` , `/` , `%` , `**` se utilizan para la realizar suma, resta, producto, cociente, resto y potencia a nivel de elemento. 
 
 ```
 >>> a = np.array([[1, 2, 3], [4, 5, 6]])
@@ -147,15 +145,15 @@ Operaciones matemáticas con arrays
  [16 25 36]]
 ```
 
-Operaciones matemáticas a nivel de array 
+## Operaciones matemáticas a nivel de array
 
 Para realizar el producto matricial se utiliza el método 
 
-<mark>`a.dot(b)` : Devuelve el array resultado del producto matricial de los arrays</mark> <mark>`a` y</mark> <mark>`b` siempre y cuando sus dimensiones sean</mark> compatibles. 
+`a.dot(b)` : Devuelve el array resultado del producto matricial de los arrays `a` y `b` siempre y cuando sus dimensiones sean compatibles. 
 
 Y para trasponer una matriz se utiliza el método 
 
-<mark>`a.T`</mark> : Devuelve el array resultado de trasponer el array `a` . 
+`a.T` : Devuelve el array resultado de trasponer el array `a` . 
 
 ```
 >>> a = np.array([[1, 2, 3], [4, 5, 6]])

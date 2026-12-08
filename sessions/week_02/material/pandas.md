@@ -1,44 +1,42 @@
-# pandas
+# La librería Pandas
 
 > Transcripción literal de `pandas.pdf`.
 
-# La librería Pandas 
+Pandas es una librería de Python especializada en el manejo y análisis de estructuras de datos. 
 
-<u><mark>Pandas</mark></u> <mark>es una librería de Python especializada en el</mark> manejo y análisis de estructuras de datos. 
+Las principales características de esta librería son: 
 
-<mark>Las principales características de esta librería son:</mark> 
+- Define nuevas estructuras de datos basadas en los arrays de la librería NumPy pero con nuevas funcionalidades. 
 
-- <mark>Define nuevas estructuras de datos basadas en los arrays de la librería NumPy pero con nuevas funcionalidades.</mark> 
+- Permite leer y escribir fácilmente ficheros en formato CSV, Excel y bases de datos SQL. 
 
-- <mark>Permite leer y escribir fácilmente ficheros en formato CSV, Excel y bases de datos SQL.</mark> 
+- Permite acceder a los datos mediante índices o nombres para filas y columnas. 
 
-- <mark>Permite acceder a los datos mediante índices o nombres para filas y columnas.</mark> 
+- Ofrece métodos para reordenar, dividir y combinar conjuntos de datos. 
 
-- <mark>Ofrece métodos para reordenar, dividir y combinar conjuntos de datos.</mark> 
+- Permite trabajar con series temporales. 
 
-- <mark>Permite trabajar con series temporales.</mark> 
+- Realiza todas estas operaciones de manera muy eficiente. 
 
-- <mark>Realiza todas estas operaciones de manera muy eficiente.</mark> 
+## Tipos de datos de Pandas
 
-Tipos de datos de Pandas 
+Pandas dispone de tres estructuras de datos diferentes: 
 
-<mark>Pandas dispone de tres estructuras de datos diferentes:</mark> 
+- Series: Estructura de una dimensión. 
 
-- <mark>Series: Estructura de una dimensión.</mark> 
+- DataFrame: Estructura de dos dimensiones (tablas). 
 
-- <mark>DataFrame: Estructura de dos dimensiones (tablas).</mark> 
+- Panel: Estructura de tres dimensiones (cubos). 
 
-- <mark>Panel: Estructura de tres dimensiones (cubos).</mark> 
+Estas estructuras se construyen a partir de arrays de la librería NumPy, añadiendo nuevas funcionalidades. 
 
-<mark>Estas estructuras se construyen a partir de arrays de la</mark> librería NumPy, añadiendo nuevas funcionalidades. 
+## La clase de objetos Series
 
-La clase de objetos Series 
+Son estructuras similares a los arrays de una dimensión. Son homogéneas, es decir, sus elementos tienen que ser del mismo tipo, y su tamaño es inmutable, es decir, no se puede cambiar, aunque si su contenido. 
 
-<mark>Son estructuras similares a los arrays de una dimensión. Son homogéneas, es decir, sus elementos tienen que ser del mismo tipo, y su tamaño es inmutable, es decir, no se</mark> puede cambiar, aunque si su contenido. 
+Dispone de un índice que asocia un nombre a cada elemento del la serie, a través de la cuál se accede al elemento. 
 
-<mark>Dispone de un índice que asocia un nombre a cada elemento del la serie, a través de la cuál se accede al</mark> elemento. 
-
-<mark>Ejemplo. La siguiente serie contiene las asignaturas de un</mark> curso. 
+Ejemplo. La siguiente serie contiene las asignaturas de un curso. 
 
 Estructura de la serie: la primera fila es el **índice** y la segunda los **valores**.
 
@@ -46,9 +44,9 @@ Estructura de la serie: la primera fila es el **índice** y la segunda los **val
 |---|---|---|---|---|
 | **Valores** | Matemáticas | Economía | Programación | Inglés |
 
-## <mark>Creación de una serie a partir de una lista</mark> 
+## Creación de una serie a partir de una lista
 
-- <mark>`Series(data=lista, index=indices, dtype=tipo)` : Devuelve un objeto de tipo Series con los datos de la lista</mark> <mark>`lista` , las filas especificados en la lista</mark> <mark>`indices` y el tipo de datos indicado en</mark> <mark>`tipo` . Si no se pasa la lista de índices se utilizan como índices los enteros del 0 al n−1, done n es el tamaño de la serie. Si no se pasa el tipo de dato se infiere.</mark> 
+- `Series(data=lista, index=indices, dtype=tipo)` : Devuelve un objeto de tipo Series con los datos de la lista `lista` , las filas especificados en la lista `indices` y el tipo de datos indicado en `tipo` . Si no se pasa la lista de índices se utilizan como índices los enteros del 0 al n−1, done n es el tamaño de la serie. Si no se pasa el tipo de dato se infiere. 
 
 ```
 >>> import pandas as pd
@@ -63,11 +61,11 @@ Estructura de la serie: la primera fila es el **índice** y la segunda los **val
 dtype: string
 ```
 
-Creación de una serie a partir de un diccionario 
+## Creación de una serie a partir de un diccionario
 
-- <mark>`Series(data=diccionario, index=indices)` : Devuelve un objeto de tipo Series con los valores del diccionario</mark> <mark>`diccionario` y las filas especificados en la</mark> 
+- `Series(data=diccionario, index=indices)` : Devuelve un objeto de tipo Series con los valores del diccionario `diccionario` y las filas especificados en la 
 
-<mark>lista</mark> <mark>`indices` . Si no se pasa la lista de índices se utilizan como índices las claves del diccionario.</mark> 
+lista `indices` . Si no se pasa la lista de índices se utilizan como índices las claves del diccionario. 
 
 ```
 >>> import pandas as pd
@@ -80,15 +78,15 @@ Programación    8.5
 dtype: float64
 ```
 
-## Atributos de una serie 
+## Atributos de una serie
 
-<mark>Existen varias propiedades o métodos para ver las características de una serie.</mark> 
+Existen varias propiedades o métodos para ver las características de una serie. 
 
-- <mark>`s.size` : Devuelve el número de elementos de la serie</mark> <mark>`s` .</mark> 
+- `s.size` : Devuelve el número de elementos de la serie `s` . 
 
-- <mark>`s.index` : Devuelve una lista con los nombres de las filas del DataFrame</mark> <mark>`s` .</mark> 
+- `s.index` : Devuelve una lista con los nombres de las filas del DataFrame `s` . 
 
-- <mark>`s.dtype` : Devuelve el tipo de datos de los elementos de la serie</mark> <mark>`s` .</mark> 
+- `s.dtype` : Devuelve el tipo de datos de los elementos de la serie `s` . 
 
 ```
 >>> import pandas as pd
@@ -101,23 +99,23 @@ RangeIndex(start=0, stop=10, step=1)
 dtype('int64')
 ```
 
-## Acceso a los elementos de una serie 
+## Acceso a los elementos de una serie
 
-<mark>El acceso a los elementos de un objeto del tipo Series puede ser a través de posiciones o través de índices</mark> (nombres). 
+El acceso a los elementos de un objeto del tipo Series puede ser a través de posiciones o través de índices (nombres). 
 
 #### **Acceso por posición** 
 
-<mark>Se realiza de forma similar a como se accede a los elementos de un array.</mark> 
+Se realiza de forma similar a como se accede a los elementos de un array. 
 
-- <mark>`s[i]` : Devuelve el elemento que ocupa la posición</mark> <mark>`i+1` en la serie</mark> <mark>`s` .</mark> 
+- `s[i]` : Devuelve el elemento que ocupa la posición `i+1` en la serie `s` . 
 
-- <mark>`s[nombres]` : Devuelve otra serie con los elementos con los nombres de la lista</mark> <mark>`nombres` en el índice.</mark> 
+- `s[nombres]` : Devuelve otra serie con los elementos con los nombres de la lista `nombres` en el índice. 
 
-#### **<mark>Acceso por índice</mark>** 
+#### **Acceso por índice** 
 
-- <mark>`s[nombre]` : Devuelve el elemento con el nombre</mark> <mark>`nombre` en el índice.</mark> 
+- `s[nombre]` : Devuelve el elemento con el nombre `nombre` en el índice. 
 
-- <mark>`s[nombres]` : Devuelve otra serie con los elementos correspondientes a los nombres indicadas en la lista</mark> <mark>`nombres` en el índice.</mark> 
+- `s[nombres]` : Devuelve otra serie con los elementos correspondientes a los nombres indicadas en la lista `nombres` en el índice. 
 
 ```
 >>> s[1:3]
@@ -132,27 +130,27 @@ Matemáticas     6.0
 dtype: float64
 ```
 
-## Resumen descriptivo de una serie 
+## Resumen descriptivo de una serie
 
-<mark>Las siguientes funciones permiten resumir varios aspectos de una serie:</mark> 
+Las siguientes funciones permiten resumir varios aspectos de una serie: 
 
-- <mark>`s.count()` : Devuelve el número de elementos que no son nulos ni</mark> <mark>`NaN` en la serie</mark> <mark>`s` .</mark> 
+- `s.count()` : Devuelve el número de elementos que no son nulos ni `NaN` en la serie `s` . 
 
-- <mark>`s.sum()` : Devuelve la suma de los datos de la serie</mark> <mark>`s` cuando los datos son de un tipo numérico, o la concatenación de ellos cuando son del tipo cadena</mark> <mark>`str` .</mark> 
+- `s.sum()` : Devuelve la suma de los datos de la serie `s` cuando los datos son de un tipo numérico, o la concatenación de ellos cuando son del tipo cadena `str` . 
 
-- <mark>`s.cumsum()` : Devuelve una serie con la suma acumulada de los datos de la serie</mark> <mark>`s` cuando los datos son de un tipo numérico.</mark> 
+- `s.cumsum()` : Devuelve una serie con la suma acumulada de los datos de la serie `s` cuando los datos son de un tipo numérico. 
 
-- <mark>`s.value`</mark> `_` <mark>`counts()` : Devuelve una serie con la frecuencia (número de repeticiones) de cada valor de la serie</mark> <mark>`s` .</mark> 
+- `s.value` `_` `counts()` : Devuelve una serie con la frecuencia (número de repeticiones) de cada valor de la serie `s` . 
 
-- <mark>`s.min()` : Devuelve el menor de los datos de la serie</mark> <mark>`s` .</mark> 
+- `s.min()` : Devuelve el menor de los datos de la serie `s` . 
 
-- <mark>`s.max()` : Devuelve el mayor de los datos de la serie</mark> <mark>`s` .</mark> 
+- `s.max()` : Devuelve el mayor de los datos de la serie `s` . 
 
-- <mark>`s.mean()` : Devuelve la media de los datos de la serie</mark> <mark>`s` cuando los datos son de un tipo numérico.</mark> 
+- `s.mean()` : Devuelve la media de los datos de la serie `s` cuando los datos son de un tipo numérico. 
 
-- <mark>`s.std()` : Devuelve la desviación típica de los datos de la serie</mark> <mark>`s` cuando los datos son de un tipo numérico.</mark> 
+- `s.std()` : Devuelve la desviación típica de los datos de la serie `s` cuando los datos son de un tipo numérico. 
 
-- <mark>`s.describe()` : Devuelve una serie con un resumen descriptivo que incluye el número de datos, su suma, el mínimo, el máximo, la media, la desviación típica y los cuartiles.</mark> 
+- `s.describe()` : Devuelve una serie con un resumen descriptivo que incluye el número de datos, su suma, el mínimo, el máximo, la media, la desviación típica y los cuartiles. 
 
 ```
 >>> import pandas as pd
@@ -208,9 +206,9 @@ max       4.000000
 dtype: float64
 ```
 
-Aplicar operaciones a una serie 
+## Aplicar operaciones a una serie
 
-<mark>Los operadores binarios (</mark> <mark>`+` ,</mark> <mark>`*` ,</mark> <mark>`/` , etc.) pueden utilizarse con una serie, y devuelven otra serie con el resultado de aplicar</mark> la operación a cada elemento de la serie. 
+Los operadores binarios ( `+` , `*` , `/` , etc.) pueden utilizarse con una serie, y devuelven otra serie con el resultado de aplicar la operación a cada elemento de la serie. 
 
 ```
 >>> import pandas as pd
@@ -235,11 +233,11 @@ dtype: int64
 dtype: object
 ```
 
-Aplicar funciones a una serie 
+## Aplicar funciones a una serie
 
-<mark>También es posible aplicar una función a cada elemento de la serie mediante el siguiente método:</mark> 
+También es posible aplicar una función a cada elemento de la serie mediante el siguiente método: 
 
-- <mark>`s.apply(f)` : Devuelve una serie con el resultado de aplicar la función</mark> <mark>`f` a cada uno de los elementos de la serie</mark> <mark>`s` .</mark> 
+- `s.apply(f)` : Devuelve una serie con el resultado de aplicar la función `f` a cada uno de los elementos de la serie `s` . 
 
 ```
 >>> import pandas as pd
@@ -262,11 +260,11 @@ dtype: float64
 dtype: object
 ```
 
-## Filtrado de una serie 
+## Filtrado de una serie
 
-<mark>Para filtrar una serie y quedarse con los valores que cumplen una determinada condición se utiliza el siguiente método:</mark> 
+Para filtrar una serie y quedarse con los valores que cumplen una determinada condición se utiliza el siguiente método: 
 
-- <mark>`s[condicion]` : Devuelve una serie con los elementos de la serie</mark> <mark>`s` que se corresponden con el valor</mark> <mark>`True` de la lista booleana</mark> <mark>`condicion` .</mark> <mark>`condicion` debe ser una lista de valores booleanos de la misma longitud que la serie.</mark> 
+- `s[condicion]` : Devuelve una serie con los elementos de la serie `s` que se corresponden con el valor `True` de la lista booleana `condicion` . `condicion` debe ser una lista de valores booleanos de la misma longitud que la serie. 
 
 ```
 >>> import pandas as pd
@@ -278,13 +276,13 @@ Programación    8.5
 dtype: float64
 ```
 
-## Ordenar una serie 
+## Ordenar una serie
 
-<mark>Para ordenar una serie se utilizan los siguientes métodos:</mark> 
+Para ordenar una serie se utilizan los siguientes métodos: 
 
-- <mark>`s.sort`</mark> `_` <mark>`values(ascending=booleano` ) : Devuelve la serie que resulta de ordenar los valores la serie</mark> <mark>`s` . Si argumento del parámetro</mark> <mark>`ascending` es</mark> <mark>`True` el orden es creciente y si es</mark> <mark>`False` decreciente.</mark> 
+- `s.sort` `_` `values(ascending=booleano` ) : Devuelve la serie que resulta de ordenar los valores la serie `s` . Si argumento del parámetro `ascending` es `True` el orden es creciente y si es `False` decreciente. 
 
-- <mark>`df.sort`</mark> `_` <mark>`index(ascending=booleano` ) : Devuelve la serie que resulta de ordenar el índice de la serie</mark> <mark>`s` . Si el argumento del parámetro</mark> <mark>`ascending` es</mark> <mark>`True` el orden es creciente y si es</mark> <mark>`False` decreciente.</mark> 
+- `df.sort` `_` `index(ascending=booleano` ) : Devuelve la serie que resulta de ordenar el índice de la serie `s` . Si el argumento del parámetro `ascending` es `True` el orden es creciente y si es `False` decreciente. 
 
 ```
 >>> import pandas as pd
@@ -305,11 +303,11 @@ Economía        4.5
 dtype: float64
 ```
 
-Eliminar los dados desconocidos en una serie 
+## Eliminar los dados desconocidos en una serie
 
-<mark>Los datos desconocidos representan en Pandas por</mark> <mark>`NaN` y los nulos por</mark> <mark>`None` . Tanto unos como otros suelen ser un problema a la hora de realizar algunos análisis de datos, por lo que es habitual eliminarlos. Para eliminarlos de una serie se utiliza el siguiente método:</mark> 
+Los datos desconocidos representan en Pandas por `NaN` y los nulos por `None` . Tanto unos como otros suelen ser un problema a la hora de realizar algunos análisis de datos, por lo que es habitual eliminarlos. Para eliminarlos de una serie se utiliza el siguiente método: 
 
-- <mark>`s.dropna()` : Elimina los datos desconocidos o nulos de la serie</mark> <mark>`s` .</mark> 
+- `s.dropna()` : Elimina los datos desconocidos o nulos de la serie `s` . 
 
 ```
 >>> import pandas as pd
@@ -331,13 +329,13 @@ dtype: object
 dtype: object
 ```
 
-La clase de objetos DataFrame 
+## La clase de objetos DataFrame
 
-<mark>Un objeto del tipo DataFrame define un conjunto de datos estructurado en forma de tabla donde cada columna es un objeto de tipo Series, es decir, todos los datos de una misma columna son del mismo tipo, y las filas son registros</mark> que pueden contender datos de distintos tipos. 
+Un objeto del tipo DataFrame define un conjunto de datos estructurado en forma de tabla donde cada columna es un objeto de tipo Series, es decir, todos los datos de una misma columna son del mismo tipo, y las filas son registros que pueden contender datos de distintos tipos. 
 
-<mark>Un DataFrame contiene dos índices, uno para las filas y otro para las columnas, y se puede acceder a sus elementos mediante los nombres de las filas y las</mark> columnas. 
+Un DataFrame contiene dos índices, uno para las filas y otro para las columnas, y se puede acceder a sus elementos mediante los nombres de las filas y las columnas. 
 
-**<mark>Ejemplo</mark>** <mark>. El siguiente DataFrame contiene información sobre los alumnos de un curso. Cada fila corresponde a un</mark> alumno y cada columna a una variable. 
+**Ejemplo** . El siguiente DataFrame contiene información sobre los alumnos de un curso. Cada fila corresponde a un alumno y cada columna a una variable. 
 
 Estructura del DataFrame: la cabecera contiene los **nombres de las columnas** (Nombre, Edad, Grado, Correo), la primera columna contiene los **nombres de las filas** (1–4) y cada fila corresponde a un alumno.
 
@@ -348,15 +346,15 @@ Estructura del DataFrame: la cabecera contiene los **nombres de las columnas** (
 | 3 | Carmen | 20 | Arquitectura | carmen@gmail.com |
 | 4 | Antonio | 21 | Economía | antonio@gmail.com |
 
-<mark>Creación de un DataFrame a partir de un diccionario</mark> de listas 
+## Creación de un DataFrame a partir de un diccionario de listas
 
-<mark>Para crear un DataFrame a partir de un diccionario cuyas claves son los nombres de las columnas y los valores son listas con los datos de las columnas se utiliza el método:</mark> 
+Para crear un DataFrame a partir de un diccionario cuyas claves son los nombres de las columnas y los valores son listas con los datos de las columnas se utiliza el método: 
 
-- <mark>`DataFrame(data=diccionario, index=filas, columns=columnas, dtype=tipos)` : Devuelve un objeto del tipo DataFrame cuyas columnas son las listas contenidas en los valores del</mark> 
+- `DataFrame(data=diccionario, index=filas, columns=columnas, dtype=tipos)` : Devuelve un objeto del tipo DataFrame cuyas columnas son las listas contenidas en los valores del 
 
-<mark>diccionario</mark> <mark>`diccionario` , los nombres de filas indicados en la lista</mark> <mark>`filas` , los nombres de columnas indicados en la lista</mark> <mark>`columnas` y los tipos indicados en la lista</mark> <mark>`tipos` . La lista</mark> <mark>`filas` tiene que tener el mismo tamaño que las listas del diccionario, mientras que las listas</mark> <mark>`columnas` y</mark> <mark>`tipos` tienen que tener el mismo tamaño que el diccionario. Si no se pasa la lista de filas se utilizan como nombres los enteros empezando en 0. Si no se pasa la lista de columnas se utilizan como nombres las claves del diccionario. Si no se pasa la lista de tipos, se infiere.</mark> 
+diccionario `diccionario` , los nombres de filas indicados en la lista `filas` , los nombres de columnas indicados en la lista `columnas` y los tipos indicados en la lista `tipos` . La lista `filas` tiene que tener el mismo tamaño que las listas del diccionario, mientras que las listas `columnas` y `tipos` tienen que tener el mismo tamaño que el diccionario. Si no se pasa la lista de filas se utilizan como nombres los enteros empezando en 0. Si no se pasa la lista de columnas se utilizan como nombres las claves del diccionario. Si no se pasa la lista de tipos, se infiere. 
 
-<mark>Los valores asociados a las claves del diccionario deben</mark> ser listas del mismo tamaño. 
+Los valores asociados a las claves del diccionario deben ser listas del mismo tamaño. 
 
 ```
 >>> import pandas as pd
@@ -375,13 +373,13 @@ Estructura del DataFrame: la cabecera contiene los **nombres de las columnas** (
 3  Antonio    21      Economía  antonio@gmail.com
 ```
 
-Creación de un DataFrame a partir de una lista de listas 
+## Creación de un DataFrame a partir de una lista de listas
 
-<mark>Para crear un DataFrame a partir de una lista de listas con los datos de las columnas se utiliza el siguiente método:</mark> 
+Para crear un DataFrame a partir de una lista de listas con los datos de las columnas se utiliza el siguiente método: 
 
-• <mark>`DataFrame(data=listas, index=filas, columns=columnas, dtype=tipos)` : Devuelve un objeto del tipo DataFrame cuyas columnas son los valores de las listas de la lista</mark> <mark>`listas` , los nombres de filas indicados en la lista</mark> <mark>`filas` , los nombres de columnas indicados en la lista</mark> <mark>`columnas` y los tipos indicados en la lista</mark> <mark>`tipos` . La lista</mark> <mark>`filas` , tiene que tener el mismo tamaño que la lista</mark> <mark>`listas` mientras que las listas</mark> <mark>`columnas` y</mark> <mark>`tipos` tienen que tener el mismo tamaño que las listas anidadas en</mark> <mark>`listas` . Si no se pasa la lista de filas o de columnas se utilizan enteros empezando en 0. Si no se pasa la lista de tipos, se infiere.</mark> 
+- `DataFrame(data=listas, index=filas, columns=columnas, dtype=tipos)` : Devuelve un objeto del tipo DataFrame cuyas columnas son los valores de las listas de la lista `listas` , los nombres de filas indicados en la lista `filas` , los nombres de columnas indicados en la lista `columnas` y los tipos indicados en la lista `tipos` . La lista `filas` , tiene que tener el mismo tamaño que la lista `listas` mientras que las listas `columnas` y `tipos` tienen que tener el mismo tamaño que las listas anidadas en `listas` . Si no se pasa la lista de filas o de columnas se utilizan enteros empezando en 0. Si no se pasa la lista de tipos, se infiere. 
 
-<mark>Si las listas anidadas en</mark> <mark>`listas` no tienen el mismo</mark> tamaño, las listas menores se rellenan con valores <mark>`NaN` .</mark> 
+Si las listas anidadas en `listas` no tienen el mismo tamaño, las listas menores se rellenan con valores `NaN` . 
 
 ```
 >>> import pandas as pd
@@ -400,13 +398,13 @@ columns=['Nombre', 'Edad'])
 2  Carmen     20
 ```
 
-Creación de un DataFrame a partir de una lista de diccionarios 
+## Creación de un DataFrame a partir de una lista de diccionarios
 
-<mark>Para crear un DataFrame a partir de una lista de diccionarios con los datos de las filas, se utiliza el siguiente método:</mark> 
+Para crear un DataFrame a partir de una lista de diccionarios con los datos de las filas, se utiliza el siguiente método: 
 
-• <mark>`DataFrame(data=diccionarios, index=filas, columns=columnas, dtype=tipos)` : Devuelve un objeto del tipo DataFrame cuyas filas contienen los valores de los diccionarios de la lista</mark> <mark>`diccionarios` , los nombres de filas indicados en la lista</mark> <mark>`filas` , los nombres de columnas indicados en la lista</mark> <mark>`columnas` y los tipos indicados en la lista</mark> <mark>`tipos` . La lista</mark> <mark>`filas` tiene que tener el mismo tamaño que la lista</mark> <mark>`lista` . Si no se pasa la lista de filas se utilizan enteros empezando en 0. Si no se pasa la lista de columnas se utilizan las claves de los diccionarios. Si no se pasa la lista de tipos, se infiere.</mark> 
+- `DataFrame(data=diccionarios, index=filas, columns=columnas, dtype=tipos)` : Devuelve un objeto del tipo DataFrame cuyas filas contienen los valores de los diccionarios de la lista `diccionarios` , los nombres de filas indicados en la lista `filas` , los nombres de columnas indicados en la lista `columnas` y los tipos indicados en la lista `tipos` . La lista `filas` tiene que tener el mismo tamaño que la lista `lista` . Si no se pasa la lista de filas se utilizan enteros empezando en 0. Si no se pasa la lista de columnas se utilizan las claves de los diccionarios. Si no se pasa la lista de tipos, se infiere. 
 
-<mark>Si los diccionarios no tienen las mismas claves, las claves que no aparecen en el diccionario se rellenan con</mark> valores <mark>`NaN` .</mark> 
+Si los diccionarios no tienen las mismas claves, las claves que no aparecen en el diccionario se rellenan con valores `NaN` . 
 
 ```
 >>> import pandas as pd
@@ -418,13 +416,13 @@ Creación de un DataFrame a partir de una lista de diccionarios
 2  Carmen   NaN
 ```
 
-Creación de un DataFrame a partir de un array 
+## Creación de un DataFrame a partir de un array
 
-<mark>Para crear un DataFrame a partir de un array de NumPy se utiliza el siguiente método:</mark> 
+Para crear un DataFrame a partir de un array de NumPy se utiliza el siguiente método: 
 
-- <mark>`DataFrame(data=array, index=filas, columns=columnas, dtype=tipo)` : Devuelde un</mark> 
+- `DataFrame(data=array, index=filas, columns=columnas, dtype=tipo)` : Devuelde un 
 
-<mark>objeto del tipo DataFrame cuyas filas y columnas son las del array</mark> <mark>`array` , los nombres de filas indicados en la lista</mark> <mark>`filas` , los nombres de columnas indicados en la lista</mark> <mark>`columnas` y el tipo indicado en</mark> <mark>`tipo` . La lista</mark> <mark>`filas` tiene que tener el mismo tamaño que el número de filas del array y la lista</mark> <mark>`columnas` el mismo tamaño que el número de columnas del array. Si no se pasa la lista de filas se utilizan enteros empezando en 0. Si no se pasa la lista de columnas se utilizan las claves de los diccionarios. Si no se pasa la lista de tipos, se infiere.</mark> 
+objeto del tipo DataFrame cuyas filas y columnas son las del array `array` , los nombres de filas indicados en la lista `filas` , los nombres de columnas indicados en la lista `columnas` y el tipo indicado en `tipo` . La lista `filas` tiene que tener el mismo tamaño que el número de filas del array y la lista `columnas` el mismo tamaño que el número de columnas del array. Si no se pasa la lista de filas se utilizan enteros empezando en 0. Si no se pasa la lista de columnas se utilizan las claves de los diccionarios. Si no se pasa la lista de tipos, se infiere. 
 
 ```
 >>> import pandas as pd
@@ -437,22 +435,13 @@ Creación de un DataFrame a partir de un array
 3  0.236936 -0.431673 -0.177379
 ```
 
-## Creación de un DataFrame a partir de un fichero CSV o Excel 
+## Creación de un DataFrame a partir de un fichero CSV o Excel
 
-<mark>Dependiendo del tipo de fichero, existen distintas funciones para importar un DataFrame desde un fichero.</mark> 
+Dependiendo del tipo de fichero, existen distintas funciones para importar un DataFrame desde un fichero. 
 
-• <mark>`read_csv(fichero.csv, sep=separador, header=n, index_col=m, na_values=no-validos, decimal=separador-decimal)` : Devuelve un objeto del tipo DataFrame con los datos del fichero CSV</mark> <mark>`fichero.csv` usando como separador de los datos la cadena</mark> <mark>`separador` . Como nombres de columnas se utiliza los valores de la fila</mark> <mark>`n` y como nombres de filas los valores de la columna</mark> <mark>`m` . Si no se indica</mark> <mark>`m` se utilizan como nombres de filas los enteros empezando en 0. Los valores incluídos en la lista</mark> <mark>`novalidos` se convierten en</mark> <mark>`NaN` . Para los datos numéricos se utiliza como separador de decimales el carácter indicado en</mark> <mark>`separador-decimal` .</mark> 
+- `read_csv(fichero.csv, sep=separador, header=n, index_col=m, na_values=no-validos, decimal=separador-decimal)` : Devuelve un objeto del tipo DataFrame con los datos del fichero CSV `fichero.csv` usando como separador de los datos la cadena `separador` . Como nombres de columnas se utiliza los valores de la fila `n` y como nombres de filas los valores de la columna `m` . Si no se indica `m` se utilizan como nombres de filas los enteros empezando en 0. Los valores incluídos en la lista `novalidos` se convierten en `NaN` . Para los datos numéricos se utiliza como separador de decimales el carácter indicado en `separador-decimal` . 
 
-• read_excel(fichero.xlsx, sheet_name=hoja,
-
-```python
-header=n, index_col=m, na_values=no-validos,
-decimal=separador-decimal) : Devuelve un objeto
-```
-
-del tipo DataFrame con los datos de la hoja de cálculo hoja del fichero Excel fichero.xlsx. Como nombres de columnas se utiliza los valores de la fila n y como nombres de filas los valores de la columna m. Si no se indica m se utilizan como nombres de filas los enteros empezando en 0. Los valores incluídos en la lista no-validos se convierten en NaN. Para los datos numéricos se utiliza como separador de decimales el carácter indicado en separador-
-
-### <mark>`decimal` .</mark> 
+- `read_excel(fichero.xlsx, sheet_name=hoja, header=n, index_col=m, na_values=no-validos, decimal=separador-decimal)` : Devuelve un objeto del tipo DataFrame con los datos de la hoja de cálculo hoja del fichero Excel fichero.xlsx. Como nombres de columnas se utiliza los valores de la fila n y como nombres de filas los valores de la columna m. Si no se indica m se utilizan como nombres de filas los enteros empezando en 0. Los valores incluídos en la lista no-validos se convierten en NaN. Para los datos numéricos se utiliza como separador de decimales el carácter indicado en separador-decimal. 
 
 ```python
 >>> import pandas as pd
@@ -466,35 +455,35 @@ python/master/datos/colesteroles.csv', sep=';', decimal=',')
 
 colesterol 0       José Luis Martínez Izquierdo    18    H    85.0    1.79 182.0 1                     Rosa Díaz Díaz    32    M    65.0    1.73 232.0 2              Javier García Sánchez    24    H     NaN    1.81 191.0 3                Carmen López Pinzón    35    M    65.0    1.70 200.0 4               Marisa López Collado    46    M    51.0    1.58 148.0
 
-## Exportación de ficheros 
+## Exportación de ficheros
 
-<mark>También existen funciones para exportar un DataFrame a un fichero con diferentes formatos.</mark> 
+También existen funciones para exportar un DataFrame a un fichero con diferentes formatos. 
 
-- <mark>`df.to_csv(fichero.csv, sep=separador, columns=booleano, index=booleano)` : Exporta el DataFrame</mark> <mark>`df` al fichero</mark> <mark>`fichero.csv` en formato CSV usando como separador de los datos la cadena</mark> <mark>`separador` . Si se pasa</mark> <mark>`True` al parámetro</mark> <mark>`columns` se exporta también la fila con los nombres de columnas y si se pasa</mark> <mark>`True` al</mark> 
+- `df.to_csv(fichero.csv, sep=separador, columns=booleano, index=booleano)` : Exporta el DataFrame `df` al fichero `fichero.csv` en formato CSV usando como separador de los datos la cadena `separador` . Si se pasa `True` al parámetro `columns` se exporta también la fila con los nombres de columnas y si se pasa `True` al 
 
-<mark>parámetro</mark> <mark>`index` se exporta también la columna con los nombres de las filas.</mark> 
+parámetro `index` se exporta también la columna con los nombres de las filas. 
 
-• <mark>`df.to_excel(fichero.xlsx, sheet_name = hoja, columns=booleano, index=booleano)` : Exporta el DataFrame</mark> <mark>`df` a la hoja de cálculo</mark> <mark>`hoja` del fichero</mark> <mark>`fichero.xlsx` en formato Excel. Si se pasa</mark> <mark>`True` al parámetro</mark> <mark>`columns` se exporta también la fila con los nombres de columnas y si se pasa</mark> <mark>`True` al parámetro</mark> <mark>`index` se exporta también la columna con los nombres de las filas.</mark> 
+- `df.to_excel(fichero.xlsx, sheet_name = hoja, columns=booleano, index=booleano)` : Exporta el DataFrame `df` a la hoja de cálculo `hoja` del fichero `fichero.xlsx` en formato Excel. Si se pasa `True` al parámetro `columns` se exporta también la fila con los nombres de columnas y si se pasa `True` al parámetro `index` se exporta también la columna con los nombres de las filas. 
 
-## Atributos de un DataFrame 
+## Atributos de un DataFrame
 
-<mark>Existen varias propiedades o métodos para ver las características de un DataFrame.</mark> 
+Existen varias propiedades o métodos para ver las características de un DataFrame. 
 
-- <mark>`df.info()` : Devuelve información (número de filas, número de columnas, índices, tipo de las columnas y memoria usado) sobre el DataFrame</mark> <mark>`df` .</mark> 
+- `df.info()` : Devuelve información (número de filas, número de columnas, índices, tipo de las columnas y memoria usado) sobre el DataFrame `df` . 
 
-- <mark>`df.shape` : Devuelve una tupla con el número de filas y columnas del DataFrame</mark> <mark>`df` .</mark> 
+- `df.shape` : Devuelve una tupla con el número de filas y columnas del DataFrame `df` . 
 
-- <mark>`df.size` : Devuelve el número de elementos del DataFrame.</mark> 
+- `df.size` : Devuelve el número de elementos del DataFrame. 
 
-- <mark>`df.columns` : Devuelve una lista con los nombres de las columnas del DataFrame</mark> <mark>`df` .</mark> 
+- `df.columns` : Devuelve una lista con los nombres de las columnas del DataFrame `df` . 
 
-- <mark>`df.index` : Devuelve una lista con los nombres de las filas del DataFrame</mark> <mark>`df` .</mark> 
+- `df.index` : Devuelve una lista con los nombres de las filas del DataFrame `df` . 
 
-- <mark>`df.dtypes` : Devuelve una serie con los tipos de datos de las columnas del DataFrame</mark> <mark>`df` .</mark> 
+- `df.dtypes` : Devuelve una serie con los tipos de datos de las columnas del DataFrame `df` . 
 
-- <mark>`df.head(n)` : Devuelve las</mark> <mark>`n` primeras filas del DataFrame</mark> <mark>`df` .</mark> 
+- `df.head(n)` : Devuelve las `n` primeras filas del DataFrame `df` . 
 
-- <mark>`df.tail(n)` : Devuelve las</mark> <mark>`n` últimas filas del DataFrame</mark> <mark>`df` .</mark> 
+- `df.tail(n)` : Devuelve las `n` últimas filas del DataFrame `df` . 
 
 ```
 >>> import pandas as pd
@@ -540,11 +529,11 @@ colesterol    float64
 dtype: object
 ```
 
-Renombrar los nombres de las filas y columnas 
+## Renombrar los nombres de las filas y columnas
 
-<mark>Para cambiar el nombre de las filas y las columnas de un DataFrame se utiliza el siguiente método:</mark> 
+Para cambiar el nombre de las filas y las columnas de un DataFrame se utiliza el siguiente método: 
 
-• <mark>`df.rename(columns=columnas, index=filas)` : Devuelve el DataFrame que resulta de renombrar las columnas indicadas en las claves del diccionario</mark> <mark>`columnas` con sus valores y las filas indicadas en las claves del diccionario</mark> <mark>`filas` con sus valores en el DataFrame</mark> <mark>`df` .</mark> 
+- `df.rename(columns=columnas, index=filas)` : Devuelve el DataFrame que resulta de renombrar las columnas indicadas en las claves del diccionario `columnas` con sus valores y las filas indicadas en las claves del diccionario `filas` con sus valores en el DataFrame `df` . 
 
 ```
 >>> import pandas as pd
@@ -573,11 +562,11 @@ colesterol
 ...
 ```
 
-## Reindexar un DataFrame 
+## Reindexar un DataFrame
 
-<mark>Para reordenar los índices de las filas y las columnas de un DataFrame, así como añadir o eliminar índices, se utiliza el siguiente método:</mark> 
+Para reordenar los índices de las filas y las columnas de un DataFrame, así como añadir o eliminar índices, se utiliza el siguiente método: 
 
-- <mark>`df.reindex(index=filas, columns=columnas, fill`</mark> `_` <mark>`value=relleno)` : Devuelve el DataFrame que resulta de tomar del DataFrame</mark> <mark>`df` las filas con nombres en la lista</mark> <mark>`filas` y las columnas con nombres en la lista</mark> <mark>`columnas` . Si alguno de los nombres indicados en</mark> <mark>`filas` o</mark> <mark>`columnas` no existía en el DataFrame</mark> <mark>`df` , se crean filan o columnas nuevas rellenas con el valor</mark> <mark>`relleno` .</mark> 
+- `df.reindex(index=filas, columns=columnas, fill` `_` `value=relleno)` : Devuelve el DataFrame que resulta de tomar del DataFrame `df` las filas con nombres en la lista `filas` y las columnas con nombres en la lista `columnas` . Si alguno de los nombres indicados en `filas` o `columnas` no existía en el DataFrame `df` , se crean filan o columnas nuevas rellenas con el valor `relleno` . 
 
 ```
 >>> import pandas as pd
@@ -592,19 +581,19 @@ python/master/datos/colesterol.csv')
 1         Rosa Díaz Díaz      NaN       232.0
 ```
 
-## Acceso a los elementos de un DataFrame 
+## Acceso a los elementos de un DataFrame
 
-<mark>El acceso a los datos de un DataFrame se puede hacer a través de posiciones o través de los nombres de las filas y</mark> columnas. 
+El acceso a los datos de un DataFrame se puede hacer a través de posiciones o través de los nombres de las filas y columnas. 
 
-## <mark>Accesos mediante posiciones</mark> 
+## Accesos mediante posiciones
 
-- <mark>`df.iloc[i, j]` : Devuelve el elemento que se encuentra en la fila</mark> <mark>`i` y la columna</mark> <mark>`j` del</mark> 
+- `df.iloc[i, j]` : Devuelve el elemento que se encuentra en la fila `i` y la columna `j` del 
 
-<mark>DataFrame</mark> <mark>`df` . Pueden indicarse secuencias de índices para obtener partes del DataFrame.</mark> 
+DataFrame `df` . Pueden indicarse secuencias de índices para obtener partes del DataFrame. 
 
-- <mark>`df.iloc[filas, columnas]` : Devuelve un DataFrame con los elementos de las filas de la lista</mark> <mark>`filas` y de las columnas de la lista</mark> <mark>`columnas` .</mark> 
+- `df.iloc[filas, columnas]` : Devuelve un DataFrame con los elementos de las filas de la lista `filas` y de las columnas de la lista `columnas` . 
 
-- <mark>`df.iloc[i]` : Devuelve una serie con los elementos de la fila</mark> <mark>`i` del DataFrame</mark> <mark>`df` .</mark> 
+- `df.iloc[i]` : Devuelve una serie con los elementos de la fila `i` del DataFrame `df` . 
 
 ```
 >>> import pandas as pd
@@ -618,15 +607,15 @@ nombre     Rosa Díaz Díaz
 edad                   32
 ```
 
-## Acceso a los elementos mediante nombres 
+## Acceso a los elementos mediante nombres
 
-- <mark>`df.loc[fila, columna]` : Devuelve el elemento que se encuentra en la fila con nombre</mark> <mark>`fila` y la columna de con nombre</mark> <mark>`columna` del DataFrame</mark> <mark>`df` .</mark> 
+- `df.loc[fila, columna]` : Devuelve el elemento que se encuentra en la fila con nombre `fila` y la columna de con nombre `columna` del DataFrame `df` . 
 
-<mark>`df.loc[filas, columnas]` : Devuelve un DataFrame con los elemento que se encuentra en las filas con los nombres de la lista</mark> <mark>`filas` y las columnas con los nombres de la lista</mark> <mark>`columnas` del DataFrame</mark> <mark>`df` .</mark> 
+`df.loc[filas, columnas]` : Devuelve un DataFrame con los elemento que se encuentra en las filas con los nombres de la lista `filas` y las columnas con los nombres de la lista `columnas` del DataFrame `df` . 
 
-- <mark>`df[columna]` : Devuelve una serie con los elementos de la columna de nombre</mark> <mark>`columna` del DataFrame</mark> <mark>`df` .</mark> 
+- `df[columna]` : Devuelve una serie con los elementos de la columna de nombre `columna` del DataFrame `df` . 
 
-- <mark>`df.columna` : Devuelve una serie con los elementos de la columna de nombre</mark> <mark>`columna` del DataFrame</mark> <mark>`df` . Es similar al método anterior pero solo funciona cuando el nombre de la columna no tiene espacios en blanco.</mark> 
+- `df.columna` : Devuelve una serie con los elementos de la columna de nombre `columna` del DataFrame `df` . Es similar al método anterior pero solo funciona cuando el nombre de la columna no tiene espacios en blanco. 
 
 ```
 >>> import pandas as pd
@@ -651,13 +640,15 @@ python/master/datos/colesterol.csv')
 ...
 ```
 
-Operaciones con las columnas de un DataFrame Añadir columnas a un DataFrame 
+## Operaciones con las columnas de un DataFrame
 
-<mark>El procedimiento para añadir una nueva columna a un DataFrame es similar al de añadir un nuevo par aun diccionario, pero pasando los valores de la columna en una lista o serie.</mark> 
+## Añadir columnas a un DataFrame
 
-- <mark>`d[nombre] = lista` : Añade al DataFrame</mark> <mark>`df` una nueva columna con el nombre</mark> <mark>`nombre` y los valores de la lista</mark> <mark>`lista` . La lista debe tener el mismo tamaño que el número de filas de</mark> <mark>`df` .</mark> 
+El procedimiento para añadir una nueva columna a un DataFrame es similar al de añadir un nuevo par aun diccionario, pero pasando los valores de la columna en una lista o serie. 
 
-- <mark>`d[nombre] = serie` : Añade al DataFrame</mark> <mark>`df` una nueva columna con el nombre</mark> <mark>`nombre` y los valores de la serie</mark> <mark>`serie` . Si el tamaño de la serie es menor que el número de filas de</mark> <mark>`df` se rellena con</mark> <mark>valores</mark> <mark>`NaN` mientras que si es mayor se recorta.</mark>
+- `d[nombre] = lista` : Añade al DataFrame `df` una nueva columna con el nombre `nombre` y los valores de la lista `lista` . La lista debe tener el mismo tamaño que el número de filas de `df` . 
+
+- `d[nombre] = serie` : Añade al DataFrame `df` una nueva columna con el nombre `nombre` y los valores de la serie `serie` . Si el tamaño de la serie es menor que el número de filas de `df` se rellena con valores `NaN` mientras que si es mayor se recorta.
 
 ```python
 >>> import pandas as pd
@@ -683,9 +674,9 @@ colesterol diabetes
 ...
 ```
 
-## Operaciones sobre columnas 
+## Operaciones sobre columnas
 
-<mark>Puesto que los datos de una misma columna de un DataFrame son del mismo tipo, es fácil aplicar la misma</mark> operación a todos los elementos de la columna. 
+Puesto que los datos de una misma columna de un DataFrame son del mismo tipo, es fácil aplicar la misma operación a todos los elementos de la columna. 
 
 ```
 >>> import pandas as pd
@@ -704,11 +695,11 @@ python/master/datos/colesterol.csv')
 ...
 ```
 
-Aplicar funciones a columnas 
+## Aplicar funciones a columnas
 
-<mark>Para aplicar funciones a todos los elementos de una columna se utiliza el siguiente método:</mark> 
+Para aplicar funciones a todos los elementos de una columna se utiliza el siguiente método: 
 
-- <mark>`df[columna].apply(f)` : Devuelve una serie con los valores que resulta de aplicar la función</mark> <mark>`f` a los elementos de la columna con nombre</mark> <mark>`columna` del DataFrame</mark> <mark>`df` .</mark> 
+- `df[columna].apply(f)` : Devuelve una serie con los valores que resulta de aplicar la función `f` a los elementos de la columna con nombre `columna` del DataFrame `df` . 
 
 ```
 >>> import pandas as pd
@@ -723,11 +714,11 @@ python/master/datos/colesterol.csv')
 ...
 ```
 
-Convertir una columna al tipo <mark>`datetime`</mark> 
+## Convertir una columna al tipo `datetime`
 
-<mark>A menudo una columna contiene cadenas que representan fechas. Para convertir estas cadenas al tipo</mark> <mark>`datetime` se utiliza el siguiente método:</mark> 
+A menudo una columna contiene cadenas que representan fechas. Para convertir estas cadenas al tipo `datetime` se utiliza el siguiente método: 
 
-- <mark>`to`</mark> `_` <mark>`datetime(columna, formato)` : Devuelve la serie que resulta de convertir las cadenas de la columna con el nombre</mark> <mark>`columna` en fechas del tipo</mark> <mark>`datetime` con el formado especificado en</mark> <mark>`formato` . ( Ver librería datetime)</mark> 
+- `to` `_` `datetime(columna, formato)` : Devuelve la serie que resulta de convertir las cadenas de la columna con el nombre `columna` en fechas del tipo `datetime` con el formado especificado en `formato` . ( Ver librería datetime) 
 
 ```
 >>> import pandas as pd
@@ -740,27 +731,27 @@ Convertir una columna al tipo <mark>`datetime`</mark>
 Name: Nacimiento, dtype: datetime64[ns]
 ```
 
-## Resumen descriptivo de un DataFrame 
+## Resumen descriptivo de un DataFrame
 
-<mark>Al igual que para las series, los siguientes métodos permiten resumir la información de un DataFrame por columnas:</mark> 
+Al igual que para las series, los siguientes métodos permiten resumir la información de un DataFrame por columnas: 
 
-- <mark>`df.count()` : Devuelve una serie número de elementos que no son nulos ni</mark> <mark>`NaN` en cada columna del DataFrame</mark> <mark>`df` .</mark> 
+- `df.count()` : Devuelve una serie número de elementos que no son nulos ni `NaN` en cada columna del DataFrame `df` . 
 
-- <mark>`df.sum()` : Devuelve una serie con la suma de los datos de las columnas del DataFrame</mark> <mark>`df` cuando los datos son de un tipo numérico, o la concatenación de ellos cuando son del tipo cadena</mark> <mark>`str` .</mark> 
+- `df.sum()` : Devuelve una serie con la suma de los datos de las columnas del DataFrame `df` cuando los datos son de un tipo numérico, o la concatenación de ellos cuando son del tipo cadena `str` . 
 
-- <mark>`df.cumsum()` : Devuelve un DataFrame con la suma acumulada de los datos de las columnas del DataFrame</mark> <mark>`df` cuando los datos son de un tipo numérico.</mark> 
+- `df.cumsum()` : Devuelve un DataFrame con la suma acumulada de los datos de las columnas del DataFrame `df` cuando los datos son de un tipo numérico. 
 
-- <mark>`df.min()` : Devuelve una serie con los menores de los datos de las columnas del DataFrame</mark> <mark>`df` .</mark> 
+- `df.min()` : Devuelve una serie con los menores de los datos de las columnas del DataFrame `df` . 
 
-- <mark>`df.max()` : Devuelve una serie con los mayores de los datos de las columnas del DataFrame</mark> <mark>`df` .</mark> 
+- `df.max()` : Devuelve una serie con los mayores de los datos de las columnas del DataFrame `df` . 
 
-- <mark>`df.mean()` : Devuelve una serie con las media de los datos de las columnas del DataFrame</mark> <mark>`df` cuando los datos son de un tipo numérico.</mark> 
+- `df.mean()` : Devuelve una serie con las media de los datos de las columnas del DataFrame `df` cuando los datos son de un tipo numérico. 
 
-- <mark>`df.std()` : Devuelve una serie con las desviaciones típicas de los datos de las columnas del</mark> 
+- `df.std()` : Devuelve una serie con las desviaciones típicas de los datos de las columnas del 
 
-<mark>DataFrame</mark> <mark>`df` cuando los datos son de un tipo numérico.</mark> 
+DataFrame `df` cuando los datos son de un tipo numérico. 
 
-• <mark>`df.describe(include = tipo)` : Devuelve un DataFrame con un resumen estadístico de las columnas del DataFrame</mark> <mark>`df` del tipo</mark> <mark>`tipo` . Para los datos numéricos (</mark> <mark>`number` ) se calcula la media, la desviación típica, el mínimo, el máximo y los cuartiles de las columnas numéricas. Para los datos no numéricos (</mark> <mark>`object` ) se calcula el número de valores, el número de valores distintos, la moda y su frecuencia. Si no se indica el tipo solo se consideran las columnas numéricas.</mark> 
+- `df.describe(include = tipo)` : Devuelve un DataFrame con un resumen estadístico de las columnas del DataFrame `df` del tipo `tipo` . Para los datos numéricos ( `number` ) se calcula la media, la desviación típica, el mínimo, el máximo y los cuartiles de las columnas numéricas. Para los datos no numéricos ( `object` ) se calcula el número de valores, el número de valores distintos, la moda y su frecuencia. Si no se indica el tipo solo se consideran las columnas numéricas. 
 
 ```
 >>> import pandas as pd
@@ -785,13 +776,13 @@ top      Antonio Fernández Ocaña    H
 freq                           1    8
 ```
 
-## Eliminar columnas de un DataFrame 
+## Eliminar columnas de un DataFrame
 
-<mark>Para eliminar columnas de un DataFrame se utilizan los siguientes métodos:</mark> 
+Para eliminar columnas de un DataFrame se utilizan los siguientes métodos: 
 
-- <mark>`del d[nombre]` : Elimina la columna con nombre</mark> <mark>`nombre` del DataFrame</mark> <mark>`df` .</mark> 
+- `del d[nombre]` : Elimina la columna con nombre `nombre` del DataFrame `df` . 
 
-- <mark>`df.pop(nombre)` : Elimina la columna con nombre</mark> <mark>`nombre` del DataFrame</mark> <mark>`df` y la devuelve como una serie.</mark> 
+- `df.pop(nombre)` : Elimina la columna con nombre `nombre` del DataFrame `df` y la devuelve como una serie. 
 
 ```
 >>> import pandas as pd
@@ -819,13 +810,13 @@ print(edad)
 ...
 ```
 
-Operaciones con las filas de un DataFrame 
+## Operaciones con las filas de un DataFrame
 
-Añadir una fila a un DataFrame 
+## Añadir una fila a un DataFrame
 
-<mark>Para añadir una fila a un DataFrame se utiliza el siguiente método:</mark> 
+Para añadir una fila a un DataFrame se utiliza el siguiente método: 
 
-- <mark>`df.append(serie, ignore`</mark> `_` <mark>`index=True)` : Devuelve el DataFrame que resulta de añadir una fila al DataFrame</mark> <mark>`df` con los valores de la serie</mark> <mark>`serie` . Los nombres del índice de la serie deben corresponderse con los nombres de las columnas de</mark> <mark>`df` . Si no se pasa el parámetro</mark> <mark>`ignore`</mark> `_` <mark>`index` entonces debe pasarse el parámetro</mark> <mark>`name` a la serie, donde su argumento será el nombre de la nueva fila.</mark> 
+- `df.append(serie, ignore` `_` `index=True)` : Devuelve el DataFrame que resulta de añadir una fila al DataFrame `df` con los valores de la serie `serie` . Los nombres del índice de la serie deben corresponderse con los nombres de las columnas de `df` . Si no se pasa el parámetro `ignore` `_` `index` entonces debe pasarse el parámetro `name` a la serie, donde su argumento será el nombre de la nueva fila. 
 
 ```
 >>> import pandas as pd
@@ -856,11 +847,11 @@ colesterol
 245.0
 ```
 
-## Eliminar filas de un DataFrame 
+## Eliminar filas de un DataFrame
 
-<mark>Para eliminar filas de un DataFrame se utilizan el siguiente método:</mark> 
+Para eliminar filas de un DataFrame se utilizan el siguiente método: 
 
-- <mark>`df.drop(filas)` : Devuelve el DataFrame que resulta de eliminar las filas con los nombres indicados en la lista</mark> <mark>`filas` del DataFrame</mark> <mark>`df` .</mark> 
+- `df.drop(filas)` : Devuelve el DataFrame que resulta de eliminar las filas con los nombres indicados en la lista `filas` del DataFrame `df` . 
 
 ```
 >>> import pandas as pd
@@ -879,13 +870,13 @@ colesterol
 ...
 ```
 
-## Filtrado de las filas de un DataFrame 
+## Filtrado de las filas de un DataFrame
 
-<mark>Una operación bastante común con un DataFrame es obtener las filas que cumplen una determinada condición.</mark> 
+Una operación bastante común con un DataFrame es obtener las filas que cumplen una determinada condición. 
 
-- <mark>`df[condicion]` : Devuelve un DataFrame con las filas del DataFrame</mark> <mark>`df` que se corresponden con el valor</mark> <mark>`True` de la lista</mark> 
+- `df[condicion]` : Devuelve un DataFrame con las filas del DataFrame `df` que se corresponden con el valor `True` de la lista 
 
-<mark>booleana</mark> <mark>`condicion` .</mark> <mark>`condicion` debe ser una lista de valores booleanos de la misma longitud que el número de filas del DataFrame.</mark> 
+booleana `condicion` . `condicion` debe ser una lista de valores booleanos de la misma longitud que el número de filas del DataFrame. 
 
 ```
 >>> import pandas as pd
@@ -907,13 +898,13 @@ python/master/datos/colesterol.csv')
 9   Santiago Reillo Manzano    46    H    75.0    1.85         280.0
 ```
 
-## Ordenar un DataFrame 
+## Ordenar un DataFrame
 
-<mark>Para ordenar un DataFrame de acuerdo a los valores de una determinada columna se utilizan los siguientes métodos:</mark> 
+Para ordenar un DataFrame de acuerdo a los valores de una determinada columna se utilizan los siguientes métodos: 
 
-- <mark>`df.sort`</mark> `_` <mark>`values(columna, ascending=booleano` ) : Devuelve el DataFrame que resulta de ordenar las filas del DataFrame</mark> <mark>`df` según los valores del la columna con nombre</mark> <mark>`columna` . Si argumento del parámetro</mark> <mark>`ascending` es</mark> <mark>`True` el orden es creciente y si es</mark> <mark>`False` decreciente.</mark> 
+- `df.sort` `_` `values(columna, ascending=booleano` ) : Devuelve el DataFrame que resulta de ordenar las filas del DataFrame `df` según los valores del la columna con nombre `columna` . Si argumento del parámetro `ascending` es `True` el orden es creciente y si es `False` decreciente. 
 
-- <mark>`df.sort`</mark> `_` <mark>`index(ascending=booleano` ) : Devuelve el DataFrame que resulta de ordenar las filas del DataFrame</mark> <mark>`df` según los nombres de las filas. Si el argumento del parámetro</mark> <mark>`ascending` es</mark> <mark>`True` el orden es creciente y si es</mark> <mark>`False` decreciente.</mark> 
+- `df.sort` `_` `index(ascending=booleano` ) : Devuelve el DataFrame que resulta de ordenar las filas del DataFrame `df` según los nombres de las filas. Si el argumento del parámetro `ascending` es `True` el orden es creciente y si es `False` decreciente. 
 
 ```
 >>> import pandas as pd
@@ -934,13 +925,13 @@ colesterol
 ...
 ```
 
-## Eliminar las filas con dados desconocidos en un DataFrame 
+## Eliminar las filas con dados desconocidos en un DataFrame
 
-<mark>Para eliminar las filas de un DataFrame que contienen datos desconocidos</mark> <mark>`NaN` o nulos</mark> <mark>`None` se utiliza el siguiente método:</mark> 
+Para eliminar las filas de un DataFrame que contienen datos desconocidos `NaN` o nulos `None` se utiliza el siguiente método: 
 
-- <mark>`s.dropna(subset=columnas)` : Devuelve el DataFrame que resulta de eliminar las filas que contienen algún dato desconocido o nulo en las</mark> 
+- `s.dropna(subset=columnas)` : Devuelve el DataFrame que resulta de eliminar las filas que contienen algún dato desconocido o nulo en las 
 
-<mark>columnas de la lista</mark> <mark>`columna` del DataFrame</mark> <mark>`df` . Si no se pasa un argumento al parámetro</mark> <mark>`subset` se aplica a todas las columnas del DataFrame.</mark> 
+columnas de la lista `columna` del DataFrame `df` . Si no se pasa un argumento al parámetro `subset` se aplica a todas las columnas del DataFrame. 
 
 ```
 >>> import pandas as pd
@@ -961,9 +952,9 @@ colesterol
 ...
 ```
 
-## Agrupación de un DataFrame 
+## Agrupación de un DataFrame
 
-<mark>En muchas aplicaciones es útil agrupar los datos de un DataFrame de acuerdo a los valores de una o varias</mark> columnas (categorías), como por ejemplo el sexo o el país. 
+En muchas aplicaciones es útil agrupar los datos de un DataFrame de acuerdo a los valores de una o varias columnas (categorías), como por ejemplo el sexo o el país. 
 
 División en grupos: el DataFrame original se divide según los valores de la columna `Sexo`.
 
@@ -990,11 +981,11 @@ Grupo `Sexo = Mujer`:
 | Carmen | 22 |
 | María | 25 |
 
-## Dividir un DataFrame en grupos 
+## Dividir un DataFrame en grupos
 
-<mark>Para dividir un DataFrame en grupos se utiliza el siguiente método:</mark> 
+Para dividir un DataFrame en grupos se utiliza el siguiente método: 
 
-- <mark>`df.groupby(columnas).groups` : Devuelve un diccionario con cuyas claves son las tuplas que resultan de todas las combinaciones de los valores de las columnas con nombres en la lista</mark> <mark>`columnas` , y valores las listas de los nombres de las filas que contienen esos valores en las correspondientes columnas del DataFrame</mark> <mark>`df` .</mark> 
+- `df.groupby(columnas).groups` : Devuelve un diccionario con cuyas claves son las tuplas que resultan de todas las combinaciones de los valores de las columnas con nombres en la lista `columnas` , y valores las listas de los nombres de las filas que contienen esos valores en las correspondientes columnas del DataFrame `df` . 
 
 ```
 >>> import pandas as pd
@@ -1017,9 +1008,9 @@ Int64Index([4], dtype='int64'), ('M', 53): Int64Index([10],
 dtype='int64')}
 ```
 
-### <mark>Para obtener un grupo concreto se utiliza el siguiente método:</mark> 
+Para obtener un grupo concreto se utiliza el siguiente método: 
 
-• <mark>`df.groupby(columnas).get`</mark> `_` <mark>`group(valores)` : Devuelve un DataFrame con las filas del DataFrame</mark> <mark>`df` que cumplen que las columnas de la lista</mark> <mark>`columnas` presentan los valores de la tupla</mark> <mark>`valores` . La lista</mark> <mark>`columnas` y la tupla</mark> <mark>`valores` deben tener el mismo tamaño.</mark> 
+- `df.groupby(columnas).get` `_` `group(valores)` : Devuelve un DataFrame con las filas del DataFrame `df` que cumplen que las columnas de la lista `columnas` presentan los valores de la tupla `valores` . La lista `columnas` y la tupla `valores` deben tener el mismo tamaño. 
 
 ```
 >>> import pandas as pd
@@ -1039,25 +1030,25 @@ python/master/datos/colesterol.csv')
 13   Carolina Rubio Moreno    20    M    61.0     1.77         194.0
 ```
 
-Aplicar una función de agregación por grupos 
+## Aplicar una función de agregación por grupos
 
-<mark>Una vez dividido el DataFame en grupos, es posible aplicar funciones de agregación a cada grupo mediante el siguiente método:</mark> 
+Una vez dividido el DataFame en grupos, es posible aplicar funciones de agregación a cada grupo mediante el siguiente método: 
 
-- <mark>`df.groupby(columnas).agg(funciones)` : Devuelve un DataFrame con el resultado de aplicar las funciones de agregación de la lista</mark> <mark>`funciones` a cada uno de los DataFrames que resultan de dividir el DataFrame según las columnas de la lista</mark> <mark>`columnas` .</mark> 
+- `df.groupby(columnas).agg(funciones)` : Devuelve un DataFrame con el resultado de aplicar las funciones de agregación de la lista `funciones` a cada uno de los DataFrames que resultan de dividir el DataFrame según las columnas de la lista `columnas` . 
 
-<mark>Una función de agregación toma como argumento una lista y devuelve una único valor. Algunas de las funciones de agregación más comunes son:</mark> 
+Una función de agregación toma como argumento una lista y devuelve una único valor. Algunas de las funciones de agregación más comunes son: 
 
-- <mark>`np.min` : Devuelve el mínimo de una lista de valores.</mark> 
+- `np.min` : Devuelve el mínimo de una lista de valores. 
 
-- <mark>`np.max` : Devuelve el máximo de una lista de valores.</mark> 
+- `np.max` : Devuelve el máximo de una lista de valores. 
 
-- <mark>`np.count`</mark> `_` <mark>`nonzero` : Devuelve el número de valores no nulos de una lista de valores.</mark> 
+- `np.count` `_` `nonzero` : Devuelve el número de valores no nulos de una lista de valores. 
 
-- <mark>`np.sum` : Devuelve la suma de una lista de valores.</mark> 
+- `np.sum` : Devuelve la suma de una lista de valores. 
 
-- <mark>`np.mean` : Devuelve la media de una lista de valores.</mark> 
+- `np.mean` : Devuelve la media de una lista de valores. 
 
-- <mark>`np.std` : Devuelve la desviación típica de una lista de valores.</mark> 
+- `np.std` : Devuelve la desviación típica de una lista de valores. 
 
 ```
 >>> import pandas as pd
@@ -1071,11 +1062,9 @@ H     40.875000  80.714286  1.837500     228.375
 M     34.666667  59.500000  1.676667     207.200
 ```
 
-Reestructurar un DataFrame 
+## Reestructurar un DataFrame
 
-<mark>A menudo la disposición de los datos en un DataFrame no es la adecuada para su tratamiento y es necesario reestructurar el DataFrame. Los datos que contiene un</mark> 
-
-### <mark>DataFrame pueden organizarse en dos formatos: ancho y</mark> largo. 
+A menudo la disposición de los datos en un DataFrame no es la adecuada para su tratamiento y es necesario reestructurar el DataFrame. Los datos que contiene un DataFrame pueden organizarse en dos formatos: ancho y largo. 
 
 Formato ancho:
 
@@ -1099,13 +1088,13 @@ Formato largo:
 | Luis | Programación | 4.0 |
 | María | Programación | 6.5 |
 
-## Convertir un DataFrame a formato largo 
+## Convertir un DataFrame a formato largo
 
-<mark>Para convertir un DataFrame de formato ancho a formato largo (columnas a filas) se utiliza el siguiente método:</mark> 
+Para convertir un DataFrame de formato ancho a formato largo (columnas a filas) se utiliza el siguiente método: 
 
-- <mark>`df.melt(id_vars=id-columnas, value_vars=columnas, var_name=nombre-columnas, var`</mark> `_` <mark>`value=nombre-valores)` : Devuelve el</mark> 
+- `df.melt(id_vars=id-columnas, value_vars=columnas, var_name=nombre-columnas, var` `_` `value=nombre-valores)` : Devuelve el 
 
-<mark>DataFrame que resulta de convertir el DataFrame</mark> <mark>`df` de formato ancho a formato largo. Todas las columnas de lista</mark> <mark>`columnas` se reestructuran en dos nuevas columnas con nombres</mark> <mark>`nombrecolumnas` y</mark> <mark>`nombre-valores` que contienen los nombres de las columnas originales y sus valores, respectivamente. Las columnas en la lista</mark> <mark>`idcolumnas` se mantienen sin reestructurar. Si no se pasa la lista</mark> <mark>`columnas` entonces se reestructuran todas las columnas excepto las columnas de la lista</mark> <mark>`idcolumnas` .</mark> 
+DataFrame que resulta de convertir el DataFrame `df` de formato ancho a formato largo. Todas las columnas de lista `columnas` se reestructuran en dos nuevas columnas con nombres `nombrecolumnas` y `nombre-valores` que contienen los nombres de las columnas originales y sus valores, respectivamente. Las columnas en la lista `idcolumnas` se mantienen sin reestructurar. Si no se pasa la lista `columnas` entonces se reestructuran todas las columnas excepto las columnas de la lista `idcolumnas` . 
 
 ```
 >>> import pandas as pd
@@ -1133,11 +1122,11 @@ value_name='nota')
 8  Carmen    20  Programación   9.0
 ```
 
-Convertir un DataFrame a formato ancho 
+## Convertir un DataFrame a formato ancho
 
-<mark>Para convertir un DataFrame de formato largo a formato ancho (filas a columnas) se utiliza el siguiente método:</mark> 
+Para convertir un DataFrame de formato largo a formato ancho (filas a columnas) se utiliza el siguiente método: 
 
-• <mark>`df.pivot(index=filas, columns=columna, values=valores)` : Devuelve el DataFrame que resulta de convertir el DataFrame</mark> <mark>`df` de formato largo a formato ancho. Se crean tantas columnas nuevas como valores distintos haya en la columna</mark> <mark>`columna` . Los nombres de estas nuevas columnas son los valores de la columna</mark> <mark>`columna` mientras que sus valores se toman de la columna</mark> <mark>`valores` . Los nombres del índice del nuevo DataFrame se toman de los valores de la columna</mark> <mark>`filas` .</mark> 
+- `df.pivot(index=filas, columns=columna, values=valores)` : Devuelve el DataFrame que resulta de convertir el DataFrame `df` de formato largo a formato ancho. Se crean tantas columnas nuevas como valores distintos haya en la columna `columna` . Los nombres de estas nuevas columnas son los valores de la columna `columna` mientras que sus valores se toman de la columna `valores` . Los nombres del índice del nuevo DataFrame se toman de los valores de la columna `filas` . 
 
 ```
 # Continuación del código anterior
