@@ -34,3 +34,6 @@ data/processed/*
 
 # Grafo de conocimiento generado por graphify
 graphify-out/
+
+# Documentos generados a partir de Markdown
+*.pdf
