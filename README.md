@@ -16,6 +16,7 @@ los apuntes, las tareas, los datos y el código reutilizable del curso.
 | Semana | Tema | Sesión | Tarea | Estado |
 |-------:|------|--------|-------|--------|
 | 01 | Introducción a Data Science y Business Analytics | [week_01](sessions/week_01/) | [assignment_01](assignments/assignment_01/) | En curso |
+| 02 | Python para análisis de datos y Análisis Exploratorio de Datos (EDA) | [week_02](sessions/week_02/) | — | En curso |
 
 Estados sugeridos: `Pendiente`, `En curso` y `Completado`.
 
