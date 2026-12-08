@@ -132,4 +132,5 @@ usuario final.
 
 ## Tareas relacionadas
 
-- Ninguna por ahora.
+- [Assignment 04](../../assignments/assignment_04/README.md): dashboard de
+  capacitación del personal (RRHH) con Plotly.
