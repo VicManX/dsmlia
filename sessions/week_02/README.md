@@ -93,4 +93,5 @@ salidas de código, como texto.
 
 ## Tareas relacionadas
 
-- Ninguna por ahora.
+- [Assignment 02](../../assignments/assignment_02/README.md): Análisis
+  exploratorio de datos del Titanic.
