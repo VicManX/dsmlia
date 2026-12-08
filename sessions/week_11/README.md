@@ -40,7 +40,7 @@ flowchart LR
 | 0 | Estudiar la teoría de la sesión | [material/s11_pde_dsmlia.md](material/s11_pde_dsmlia.md) | Vocabulario: OKR, KPI, umbral, ARIMA, SARIMAX, Prophet, LSTM, A/B test, champion/challenger, XAI, SHAP |
 | 1 | Ejecutar el laboratorio guiado | [main.ipynb](main.ipynb) | Pronósticos con líneas base y backtest, A/B con potencia y peeking, XAI de crédito con auditoría |
 | 2 | Revisar los notebooks del docente | [Forecasting + XAI](material/s11_notebook1_forecasting_arima_prophet_lstm_xai.ipynb), [A/B + XAI](material/s11_notebook2_ab_testing_experimentacion_xai.ipynb) y [tutorial de series](material/s11_tutorial_series_tiempo_arima_sarimax_prophet_lstm.ipynb) | Identificar qué comparaciones y qué cifras de sus informes no se sostienen |
-| 3 | Resolver los ejercicios | Final de [main.ipynb](main.ipynb) | Umbral por costo, feriados, semillas, exógenas pronosticadas, prueba secuencial y proxies |
+| 3 | Resolver los ejercicios | Final de [main.ipynb](main.ipynb) | Umbral por costo, feriados, LSTM con calendario, exógenas pronosticadas, prueba secuencial y proxies |
 
 Esta semana **no tiene tarea**.
 
@@ -90,8 +90,9 @@ Esta semana **no tiene tarea**.
     (RMSE 77.0) y Prophet (80.4) llegan al piso del ruido (77.0). ARIMA(2,1,2)
     (463.4) es peor que repetir la última semana (421.1).
   - La LSTM del docente se evalúa a un paso con los datos reales. En igualdad
-    de condiciones empata con el ingenuo estacional (110.0 contra 109.1), y en
-    modo recursivo es el peor modelo (720.1).
+    de condiciones queda, según la semilla, entre 89.1 y 110.0: el rango de
+    ARIMA (103.3) y del ingenuo estacional (109.1). En modo recursivo su error
+    es entre 4 y 9 veces el de Prophet.
   - Las plantillas de informe de los notebooks 1 y 2 traen cifras que la
     ejecución no reproduce (detalle en [main.ipynb](main.ipynb), secciones 4 y
     5.1).
@@ -120,8 +121,8 @@ control. La copia se conserva sin cambios.
 
 ## Desarrollo
 
-`main.ipynb` se ejecuta de principio a fin desde esta carpeta en **poco más de
-un minuto** en CPU. Requiere pandas, scikit-learn, statsmodels, Prophet, SHAP,
+`main.ipynb` se ejecuta de principio a fin desde esta carpeta en **unos tres
+minutos** en CPU (la mayor parte es entrenar la LSTM con seis semillas). Requiere pandas, scikit-learn, statsmodels, Prophet, SHAP,
 XGBoost, PyTorch y matplotlib (probado con statsmodels 0.15, Prophet 1.5,
 SHAP 0.51, XGBoost 3.2, PyTorch 2.15 para CPU y scikit-learn 1.9). Los datos
 de InkaMarket y del checkout de InkaCorp se regeneran con el mismo código y
@@ -130,7 +131,7 @@ semilla de los notebooks del docente.
 | Sección | Contenido |
 |---|---|
 | 1 | Del OKR al umbral: recall, precisión y accuracy de un modelo calibrado con AUC 0.80 |
-| 2 | Serie de InkaMarket: estacionalidad real, siete pronósticos a 200 días y comparación a un paso |
+| 2 | Serie de InkaMarket: estacionalidad real, siete pronósticos a 200 días, comparación a un paso y variabilidad de la LSTM por semilla |
 | 3 | Backtest con origen móvil y SARIMAX con exógenas futuras vs realistas (macrodatos de EE.UU.) |
 | 4 | Importancia por impureza, permutación y SHAP en el Random Forest con rezagos |
 | 5 | A/B testing: plantilla vs ejecución, intervalos, potencia del 90/10, SRM, peeking y la "XAI" del notebook 2 |
@@ -140,12 +141,13 @@ semilla de los notebooks del docente.
 | Resultado | Valor |
 |---|---|
 | Recall con la regla "score ≥ 75%" (AUC 0.80) | 12.9 % |
-| RMSE a 200 días: oráculo / SARIMAX + Fourier / Prophet / ARIMA(2,1,2) / LSTM recursiva | 77.0 / 77.0 / 80.4 / 463.4 / 720.1 |
-| RMSE a un día: LSTM del docente / ingenuo estacional | 110.0 / 109.1 |
+| RMSE a 200 días: oráculo / SARIMAX + Fourier / Prophet / ARIMA(2,1,2) | 77.0 / 77.0 / 80.4 / 463.4 |
+| RMSE a 200 días de la LSTM recursiva (6 semillas) | 302 a 721 |
+| RMSE a un día: LSTM del docente (6 semillas) / ingenuo estacional / Prophet | 89.1 a 110.0 / 109.1 / 80.4 |
 | RMSE medio en backtest (5 orígenes, 28 días): SARIMAX + Fourier / Prophet / ARIMA | 79.5 / 84.1 / 132.3 |
 | SARIMAX del PIB: exógenas futuras / sin exógenas / exógenas congeladas | 177.7 / 199.6 / 1,748.1 |
-| `day_of_week` en el SHAP del Random Forest (la plantilla dice 25 %) | 4.8 % |
-| Δ conversión del A/B (IC95 %) / efecto simulado | +5.90 pp [+4.39, +7.41] / +3.7 pp |
+| `day_of_week` en el Random Forest: impureza (RF del docente) / SHAP (la plantilla dice 25 %) | 1.0 % / 4.8 % |
+| Δ conversión del A/B (IC95 %) / efecto simulado / repeticiones con Δ ≥ 5.90 pp | +5.90 pp [+4.39, +7.41] / +3.7 pp / 0.3 % de 300 |
 | Muestra para 3.2 % vs 4.8 %: 50/50 / 90/10 | 4,663 / 12,953 |
 | Falsos positivos en A/A: mirando al final / deteniéndose al primer p < 0.05 | 4.9 % / 24.9 % |
 | AUC del modelo de conversión / de la probabilidad real | 0.543 / 0.547 |
