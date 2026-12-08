@@ -22,6 +22,7 @@ los apuntes, las tareas, los datos y el código reutilizable del curso.
 | 06 | Machine Learning No Supervisado (clustering, PCA, segmentación RFM) | [week_06](sessions/week_06/) | — | En curso |
 | 07 | Deep Learning e IA Avanzada (redes neuronales, CNN, RNN/LSTM, Keras) | [week_07](sessions/week_07/) | [assignment_07](assignments/assignment_07/) | En curso |
 | 08 | Procesamiento del Lenguaje Natural y LLMs (embeddings, Transformers, RAG) | [week_08](sessions/week_08/) | — | En curso |
+| 09 | IA Generativa aplicada a negocios (prompts, agentes, guardrails, RAG con cita) | [week_09](sessions/week_09/) | — | En curso |
 
 Estados sugeridos: `Pendiente`, `En curso` y `Completado`.
 
