@@ -19,6 +19,7 @@ los apuntes, las tareas, los datos y el código reutilizable del curso.
 | 02 | Python para análisis de datos y Análisis Exploratorio de Datos (EDA) | [week_02](sessions/week_02/) | [assignment_02](assignments/assignment_02/) | En curso |
 | 04 | Visualización de Datos y Storytelling (Power BI, Plotly, Streamlit) | [week_04](sessions/week_04/) | [assignment_04](assignments/assignment_04/) | En curso |
 | 05 | Machine Learning Supervisado (clasificación, validación cruzada, desbalance) | [week_05](sessions/week_05/) | [assignment_05](assignments/assignment_05/) | En curso |
+| 06 | Machine Learning No Supervisado (clustering, PCA, segmentación RFM) | [week_06](sessions/week_06/) | — | En curso |
 
 Estados sugeridos: `Pendiente`, `En curso` y `Completado`.
 
