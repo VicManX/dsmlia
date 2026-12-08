@@ -31,3 +31,6 @@ data/processed/*
 *.joblib
 *.h5
 *.onnx
+
+# Grafo de conocimiento generado por graphify
+graphify-out/
