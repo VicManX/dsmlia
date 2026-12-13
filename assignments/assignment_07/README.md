@@ -1,10 +1,10 @@
-# Tarea 07 — Caso Práctico N° 2: Predicción de fuga de clientes (Churn) con redes neuronales
+# Tarea 07. Caso práctico N° 2: Predicción de fuga de clientes (churn) con redes neuronales
 
 ## Información
 
 - **Fecha de asignación:** Semana 07
-- **Fecha de entrega:** Por completar
-- **Estado:** En curso
+- **Fecha de entrega:** Diciembre de 2026
+- **Estado:** Entregado
 
 ## Objetivo
 
@@ -19,7 +19,7 @@ enunciado completo está en [enunciado.md](enunciado.md).
 1. `StandardScaler` en las variables numéricas y One-Hot Encoding en las
    categóricas.
 2. Arquitectura:
-   - capa oculta 1 con 64–128 neuronas ReLU y `Dropout(0.3)`;
+   - capa oculta 1 con 64 a 128 neuronas ReLU y `Dropout(0.3)`;
    - capa oculta 2 con 32 neuronas ReLU y `BatchNormalization()`;
    - salida de 1 neurona sigmoide.
 3. `Adam(learning_rate=0.001)`, `BinaryCrossentropy`, 50 épocas y
@@ -36,10 +36,22 @@ enunciado completo está en [enunciado.md](enunciado.md).
 
 ## Ejecución
 
-`main.ipynb` se ejecuta de principio a fin desde esta carpeta (≈ 4 minutos en
-CPU). Requiere pandas, NumPy, matplotlib, seaborn, scikit-learn y
-**TensorFlow 2.x / Keras 3** (probado con TensorFlow 2.22 y Keras 3.16). Las
-figuras se guardan en [`figures/`](figures/).
+`main.ipynb` se ejecuta de principio a fin desde esta carpeta (unos 4 minutos
+en CPU). El entorno está descrito en [`environment.yml`](environment.yml)
+(conda) y [`requirements.txt`](requirements.txt) (pip): Python 3.12 con pandas,
+NumPy, matplotlib, seaborn, scikit-learn 1.10, TensorFlow 2.22 y Keras 3.16.
+Las figuras se guardan en [`figures/`](figures/).
+
+```bash
+conda env create -f environment.yml
+conda activate dsmlia
+jupyter nbconvert --to notebook --execute --inplace main.ipynb
+```
+
+**En Google Colab** basta con abrir el notebook: TensorFlow ya viene instalado
+y el notebook busca el CSV junto al notebook, en `/content` o en Drive; si no
+lo encuentra, abre el cuadro para subirlo. Por eso la carpeta de entrega
+incluye el CSV.
 
 | Sección | Contenido |
 |---|---|
@@ -53,7 +65,7 @@ figuras se guardan en [`figures/`](figures/).
 | 8. Evaluación en test | Matriz de confusión, ROC y Precision-Recall frente a la logística |
 | 9. Umbral de negocio | Función `evaluar_umbrales_optimos` de la sesión con costos supuestos |
 | 10. Interpretación | Importancia por permutación y chequeo de separabilidad lineal |
-| 11–12. Conclusiones | Recomendación, limitaciones y extensiones |
+| 11 y 12. Conclusiones | Recomendación, limitaciones y extensiones |
 
 ## Resultados
 
@@ -84,8 +96,8 @@ restauró los pesos de la época 17 (`val_loss` 0.0128).
 | **MLP @ 0.30 (umbral elegido en validación)** | 0.9999 | **99.4 %** | **3** | **4** | **3,550** |
 | MLP @ 0.50 | 0.9999 | 97.9 % | 11 | 2 | 11,750 |
 | Regresión logística @ 0.50 | 0.9998 | 98.3 % | 9 | 5 | 9,950 |
-| Ofrecer retención a todos | — | 100 % | 0 | 1,470 | 147,000 |
-| No hacer nada | — | 0 % | 530 | 0 | 556,500 |
+| Ofrecer retención a todos | n/a | 100 % | 0 | 1,470 | 147,000 |
+| No hacer nada | n/a | 0 % | 530 | 0 | 556,500 |
 
 Costos supuestos: S/ 1,050 por fuga no detectada (12 meses de cargo promedio) y
 S/ 100 por oferta de retención innecesaria.
@@ -117,6 +129,14 @@ S/ 100 por oferta de retención innecesaria.
 
 ## Entregables
 
+La carpeta [`entrega/`](entrega/) contiene lo que se sube al campus, con el
+nombre que pide el docente:
+
+- `tarea7_porrasvictor.ipynb`: copia ejecutada de `main.ipynb`.
+- `dataset_churn_telecom_10k.csv`: los datos, para que el notebook corra en
+  Colab sin ajustar rutas.
+- `environment.yml` y `requirements.txt`: el entorno.
+
 - [x] Notebook ejecutado: [`main.ipynb`](main.ipynb)
-- [x] Figuras: [`figures/`](figures/)
-- [x] Enunciado transcrito: [`enunciado.md`](enunciado.md)
+- [x] Carpeta de entrega: [`entrega/`](entrega/)
+- [ ] Subir la carpeta `entrega/` al campus
