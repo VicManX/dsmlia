@@ -1,0 +1,327 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "es-PE",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "es-PE",
+    "tables": [
+      {
+        "name": "RRHH",
+        "lineageTag": "0dfc643d-cabe-4d4e-a66f-8affc0a76a6d",
+        "columns": [
+          {
+            "name": "ID_Nombre",
+            "dataType": "int64",
+            "sourceColumn": "ID_Nombre",
+            "summarizeBy": "none",
+            "lineageTag": "6e10c86e-e52d-41b8-9528-e58e3987b967",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Nombre",
+            "dataType": "string",
+            "sourceColumn": "Nombre",
+            "summarizeBy": "none",
+            "lineageTag": "6da0f7b1-0978-4bc4-a47b-f7163ad2c2f3",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Fecha",
+            "dataType": "dateTime",
+            "sourceColumn": "Fecha",
+            "summarizeBy": "none",
+            "lineageTag": "9b520850-cf39-4970-b345-e4ab4747da03",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "Short Date"
+          },
+          {
+            "name": "Sexo",
+            "dataType": "string",
+            "sourceColumn": "Sexo",
+            "summarizeBy": "none",
+            "lineageTag": "dd69418a-e3de-4fac-9f01-76116f5839ed",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Área",
+            "dataType": "string",
+            "sourceColumn": "Área",
+            "summarizeBy": "none",
+            "lineageTag": "d6d67330-2536-42dc-bdc8-7ffcb85e764f",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Sede",
+            "dataType": "string",
+            "sourceColumn": "Sede",
+            "summarizeBy": "none",
+            "lineageTag": "e4887d36-b61f-43e4-b37f-ce752ba05d56",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Condición de capacitación",
+            "dataType": "string",
+            "sourceColumn": "Condición de capacitación",
+            "summarizeBy": "none",
+            "lineageTag": "c74274c8-ddd1-4b1e-90f9-b4dc669cbdfa",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Progreso del curso",
+            "dataType": "string",
+            "sourceColumn": "Progreso del curso",
+            "summarizeBy": "none",
+            "lineageTag": "8c6bf904-fa34-490a-9747-45b8fe4aa1e0",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Satisfacción",
+            "dataType": "string",
+            "sourceColumn": "Satisfacción",
+            "summarizeBy": "none",
+            "lineageTag": "8f80ebdd-d341-47f3-bc18-9bc4fcd19ed2",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Postulación",
+            "dataType": "string",
+            "sourceColumn": "Postulación",
+            "summarizeBy": "none",
+            "lineageTag": "f96b3852-2543-4ff1-9b32-bbf05a3b5554",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Año",
+            "dataType": "int64",
+            "sourceColumn": "Año",
+            "summarizeBy": "none",
+            "lineageTag": "5f422a1c-d61b-49e0-a332-64a40c3916ab",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "string",
+            "sourceColumn": "Trimestre",
+            "summarizeBy": "none",
+            "lineageTag": "0d8cf3d4-95ff-44b0-ae9f-720715c8a7ad",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Puntaje satisfacción",
+            "dataType": "int64",
+            "sourceColumn": "Puntaje satisfacción",
+            "summarizeBy": "none",
+            "lineageTag": "b08454eb-7171-46c9-9b17-ec5ceac4a2ee",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Inconsistente",
+            "dataType": "boolean",
+            "sourceColumn": "Inconsistente",
+            "summarizeBy": "none",
+            "lineageTag": "1f0143ec-3c68-47c1-9d28-ad268e421f36",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "RRHH",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),",
+                "    Hoja = Origen{[Item=\"Datos\",Kind=\"Sheet\"]}[Data],",
+                "    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),",
+                "    Renombrada = Table.RenameColumns(Encabezados, {{\"Fecha \", \"Fecha\"}, {\"Area\", \"Área\"}}),",
+                "    Tipos = Table.TransformColumnTypes(Renombrada, {{\"ID_Nombre\", Int64.Type}, {\"Nombre\", type text}, {\"Fecha\", type date},",
+                "        {\"Sexo\", type text}, {\"Área\", type text}, {\"Sede\", type text}, {\"Condición de capacitación\", type text},",
+                "        {\"Progreso del curso\", type text}, {\"Satisfacción\", type text}, {\"Postulación\", type text}}),",
+                "    // En el Excel la satisfacción de quienes no iniciaron el curso viene como texto \"N/A\" (el enunciado lo llama Null)",
+                "    SinEvaluar = Table.ReplaceValue(Tipos, \"N/A\", \"Sin evaluar\", Replacer.ReplaceValue, {\"Satisfacción\"}),",
+                "    Anio = Table.AddColumn(SinEvaluar, \"Año\", each Date.Year([Fecha]), Int64.Type),",
+                "    Trimestre = Table.AddColumn(Anio, \"Trimestre\", each Text.From(Date.Year([Fecha])) & \"-T\" & Text.From(Date.QuarterOfYear([Fecha])), type text),",
+                "    Puntaje = Table.AddColumn(Trimestre, \"Puntaje satisfacción\", each if [Satisfacción] = \"Satisfecho\" then 3",
+                "        else if [Satisfacción] = \"Parcialmente Satisfecho\" then 2 else if [Satisfacción] = \"No Satisfecho\" then 1 else null, Int64.Type),",
+                "    Inconsistente = Table.AddColumn(Puntaje, \"Inconsistente\", each ([Condición de capacitación] = \"No Capacitado\" and [Progreso del curso] = \"Terminado\")",
+                "        or ([Condición de capacitación] = \"Capacitado\" and [Progreso del curso] = \"No Iniciado\"), type logical)",
+                "in",
+                "    Inconsistente"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total colaboradores",
+            "expression": "DISTINCTCOUNT(RRHH[ID_Nombre])",
+            "formatString": "#,0",
+            "description": "KPI 1: registros únicos por ID_Nombre",
+            "lineageTag": "38698b6b-9812-4cd3-bd1a-5771420cdbf3"
+          },
+          {
+            "name": "Total capacitados",
+            "expression": "CALCULATE(COUNTROWS(RRHH), RRHH[Condición de capacitación] = \"Capacitado\")",
+            "formatString": "#,0",
+            "description": "KPI 2: condición = Capacitado",
+            "lineageTag": "d483e5d4-a5e0-43be-b823-e8a057a02977"
+          },
+          {
+            "name": "% capacitados",
+            "expression": "DIVIDE([Total capacitados], COUNTROWS(RRHH))",
+            "formatString": "0.0%",
+            "description": "KPI 3: capacitados sobre el total",
+            "lineageTag": "a3fa0eea-f69e-46d1-98fc-b16de4a18aef"
+          },
+          {
+            "name": "Cursos terminados",
+            "expression": "CALCULATE(COUNTROWS(RRHH), RRHH[Progreso del curso] = \"Terminado\")",
+            "formatString": "#,0",
+            "description": "Progreso = Terminado",
+            "lineageTag": "35190ef5-6c22-40fe-a68c-9cb5f17750b3"
+          },
+          {
+            "name": "% cursos terminados",
+            "expression": "DIVIDE([Cursos terminados], COUNTROWS(RRHH))",
+            "formatString": "0.0%",
+            "description": "KPI 4: cursos terminados sobre el total",
+            "lineageTag": "cb9463b5-a319-45bf-87bb-0120d6e8c145"
+          },
+          {
+            "name": "Índice satisfacción",
+            "expression": "AVERAGE(RRHH[Puntaje satisfacción])",
+            "formatString": "0.00",
+            "description": "KPI 5: promedio en escala 1 a 3, solo sobre quienes evaluaron",
+            "lineageTag": "89806c2c-0917-4267-b8d7-aeced1dffb97"
+          },
+          {
+            "name": "Total postulaciones",
+            "expression": "CALCULATE(COUNTROWS(RRHH), RRHH[Postulación] = \"Aplica\")",
+            "formatString": "#,0",
+            "description": "KPI 6: postulación = Aplica",
+            "lineageTag": "c57b71a7-98cd-41dc-bdda-f18bced62917"
+          },
+          {
+            "name": "Colaboradores",
+            "expression": "COUNTROWS(RRHH)",
+            "formatString": "#,0",
+            "description": "Conteo de filas (para los gráficos por categoría)",
+            "lineageTag": "cc950119-8e6c-495a-9bbd-f1e00d092b83"
+          },
+          {
+            "name": "Registros inconsistentes",
+            "expression": "CALCULATE(COUNTROWS(RRHH), RRHH[Inconsistente] = TRUE())",
+            "formatString": "#,0",
+            "description": "Condición y progreso contradictorios",
+            "lineageTag": "d94a9f0b-ca0e-48bb-8272-e5d98ea2c406"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "RutaExcel",
+        "kind": "m",
+        "lineageTag": "2152d7e7-3c28-471f-a139-9f6ba1f9f56c",
+        "expression": "\"F:\\15_UNALM\\DSMLIA\\dsmlia\\data\\sample\\rrhh_capacitacion.xlsx\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"RutaExcel\", \"RRHH\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

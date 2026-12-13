@@ -1,0 +1,21 @@
+# Ambiente para ejecutar tarea4_porrasvictor.ipynb (Tarea 04, dashboard RRHH con Plotly)
+#   conda env create -f environment.yml
+#   conda activate dsmlia
+#   plotly_get_chrome -y        # solo para exportar las figuras a PNG (kaleido necesita Chrome)
+#   jupyter nbconvert --to notebook --execute --inplace tarea4_porrasvictor.ipynb
+name: dsmlia
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - notebook
+  - jupyter
+  - ipykernel
+  - nbconvert
+  - pip
+  - pip:
+      - pandas==2.3.3
+      - numpy==2.3.5
+      - plotly==7.2.0
+      - openpyxl==3.1.5
+      - kaleido==1.5.2

@@ -1,10 +1,10 @@
-# Tarea 04 — Dashboard de capacitación del personal (RRHH)
+# Tarea 04: Dashboard de capacitación del personal (RRHH)
 
 ## Información
 
 - **Fecha de asignación:** Semana 04
-- **Fecha de entrega:** Por completar
-- **Estado:** En curso
+- **Fecha de entrega:** Diciembre de 2026
+- **Estado:** Entregado
 
 ## Objetivo
 
@@ -16,7 +16,9 @@ Diseñar un dashboard interactivo para analizar el **estado de capacitación**, 
 ## Enunciado y requisitos
 
 - **Herramienta:** Power BI o gráficos interactivos con Plotly. Se eligió **Plotly**.
-- **Entregable:** archivo `.pbix` o `.ipynb`; aquí es [`main.ipynb`](main.ipynb).
+- **Entregable:** archivo `.pbix` o `.ipynb`. Aquí son [`main.ipynb`](main.ipynb) y el
+  dashboard interactivo [`figures/07_dashboard.html`](figures/07_dashboard.html)
+  (autónomo, abre sin internet).
 - **KPIs mínimos:** total de colaboradores, total capacitados, % capacitados,
   % cursos terminados, índice promedio de satisfacción y total de
   postulaciones.
@@ -34,23 +36,64 @@ Diseñar un dashboard interactivo para analizar el **estado de capacitación**, 
 
 ## Ejecución
 
-`main.ipynb` se ejecuta de principio a fin desde esta carpeta. Requiere pandas,
-NumPy, Plotly y openpyxl, y `kaleido` solo para exportar PNG. Las figuras se
-guardan en [`figures/`](figures/):
+`main.ipynb` se ejecuta de principio a fin desde esta carpeta, en el ambiente
+`dsmlia` (Python 3.12) con pandas, NumPy, Plotly y openpyxl. Para exportar los
+PNG hace falta `kaleido` y un Chrome (`plotly_get_chrome`); si no están, el
+notebook avisa y guarda solo el HTML. Las figuras se guardan en
+[`figures/`](figures/):
+
+```bash
+conda env create -f environment.yml
+conda activate dsmlia
+plotly_get_chrome -y
+jupyter nbconvert --to notebook --execute --inplace main.ipynb
+```
+
+Las dependencias exactas están en [`environment.yml`](environment.yml). La
+carpeta [`entrega/`](entrega/) contiene las copias con el nombre que pide el
+docente: `tarea4_porrasvictor.ipynb`, `tarea4_porrasvictor.html` (dashboard) y
+`environment.yml`.
 
 - **HTML interactivo:** para abrir en el navegador. Incluye tooltips, zoom y
-  menús para filtrar por sede o área y cambiar entre conteo y %.
+  menús para filtrar: el dashboard final filtra todos sus paneles por sede,
+  área, sexo o año; las figuras 4.2 y 4.3 filtran por sede o área y cambian
+  entre conteo y %.
 - **PNG:** vista estática.
 
 | Sección | Contenido |
 |---|---|
 | 1. Cargar y perfilar | Tipos, nulos y frecuencias de cada campo |
 | 2. Calidad de datos | 5 hallazgos y la decisión tomada en cada uno |
-| 3. Medidas | Definición y fórmula de los 6 KPIs (incluido el índice de satisfacción 1–3) |
+| 3. Medidas | Definición y fórmula de los 6 KPIs (incluido el índice de satisfacción de 1 a 3) |
 | 4. Visuales obligatorios | Tarjetas, columnas por área y barras por sede, con filtros |
 | 5. Análisis segmentado | KPIs por sede, área, sexo y año; satisfacción por progreso; mapa de calor |
-| 6. Dashboard final | Composición sobre la plantilla SVG |
+| 6. Dashboard final | Composición sobre la plantilla SVG, con menús de sede, área, sexo y año |
 | 7. Hallazgos | 7 hallazgos, 4 recomendaciones y verificación del enunciado |
+
+## Versión Power BI (proyecto `.pbip`)
+
+Además del notebook, la carpeta [`powerbi/`](powerbi/) contiene el mismo
+dashboard como proyecto de Power BI Desktop, generado en formato de texto
+(modelo TMSL con `model.bim` e informe PBIR). Trae el modelo con la tabla
+`RRHH` leída desde el Excel, las columnas derivadas (`Año`, `Trimestre`,
+`Puntaje satisfacción`, `Inconsistente`), las medidas DAX de los 6 KPIs y una
+página con los segmentadores de sede, área, sexo y año, las 6 tarjetas, las
+columnas de condición por área, las barras de progreso por sede, la dona de
+satisfacción, las columnas por año y la matriz área por sede.
+
+Para obtener el `.pbix`:
+
+1. Abrir `powerbi/tarea4_porrasvictor.pbip` con Power BI Desktop (versión de
+   2025 o posterior, que ya lee el formato PBIR).
+2. Si pregunta por la ruta del Excel, cambiar el parámetro `RutaExcel`
+   (Inicio > Transformar datos > Editar parámetros) a la ubicación de
+   `RRHH.xlsx` y pulsar **Actualizar**.
+3. Archivo > Guardar como > `tarea4_porrasvictor.pbix`.
+
+El proyecto se generó sin Power BI Desktop, validando cada archivo JSON contra
+los esquemas oficiales de Microsoft, pero no se abrió en Desktop; si al abrirlo
+aparece un aviso, la primera vez conviene revisar que los visuales se vean
+bien antes de guardar.
 
 ## Resultados y conclusiones
 
@@ -83,6 +126,8 @@ Hallazgos principales:
 - [x] Las rutas usadas son relativas al repositorio.
 - [x] No hay credenciales ni datos sensibles.
 - [x] Las figuras y conclusiones están actualizadas.
-- [ ] Se revisaron los requisitos de la entrega.
-- [ ] Renombrar el entregable según la nota del docente
-      (`TAREA4 – APELLIDOS Y NOMBRE`) y subirlo al campus.
+- [x] Se revisaron los requisitos de la entrega (tabla de cumplimiento en la
+      sección 7 del notebook).
+- [x] Copias con el nombre que pide el docente en `entrega/`
+      (`tarea4_porrasvictor.ipynb`, `tarea4_porrasvictor.html`, `environment.yml`).
+- [ ] Subir la carpeta `entrega/` al campus.
