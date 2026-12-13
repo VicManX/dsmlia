@@ -8,6 +8,7 @@ los apuntes, las tareas, los datos y el código reutilizable del curso.
 - [Información del curso](course/)
 - [Sesiones y apuntes](sessions/)
 - [Tareas](assignments/)
+- [Examen final](examen_final/)
 - [Datos](data/)
 - [Guías de ayuda](help/)
 
@@ -32,13 +33,14 @@ Estados sugeridos: `Pendiente`, `En curso` y `Completado`.
 
 ```text
 dsmlia/
-├── course/      # Programa, cronograma y referencias generales
-├── sessions/    # Material y apuntes organizados por semana
-├── assignments/ # Una carpeta autocontenida por cada entrega
-├── data/        # Datos originales, procesados y muestras pequeñas
-├── help/        # Guías de trabajo y referencia
-├── src/         # Código reutilizable entre sesiones y tareas
-└── tests/       # Pruebas para el código reutilizable
+├── course/       # Programa, cronograma y referencias generales
+├── sessions/     # Material y apuntes organizados por semana
+├── assignments/  # Una carpeta autocontenida por cada entrega
+├── examen_final/ # Preguntas y desarrollo del examen final
+├── data/         # Datos originales, procesados y muestras pequeñas
+├── help/         # Guías de trabajo y referencia
+├── src/          # Código reutilizable entre sesiones y tareas
+└── tests/        # Pruebas para el código reutilizable
 ```
 
 Las carpetas de cada semana y tarea se crean solo cuando sean necesarias. En
