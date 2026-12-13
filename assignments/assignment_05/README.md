@@ -1,10 +1,10 @@
-# Tarea 05 — Caso Práctico N° 1: Evaluación de riesgo crediticio
+# Tarea 05. Caso práctico N° 1: Evaluación de riesgo crediticio
 
 ## Información
 
 - **Fecha de asignación:** Semana 05
-- **Fecha de entrega:** Por completar
-- **Estado:** En curso
+- **Fecha de entrega:** Diciembre de 2026
+- **Estado:** Entregado
 
 ## Objetivo
 
@@ -33,10 +33,22 @@ pagador). El enunciado completo está en [enunciado.md](enunciado.md).
 
 ## Ejecución
 
-`main.ipynb` se ejecuta de principio a fin desde esta carpeta (≈ 20 minutos por
-la búsqueda de hiperparámetros). Requiere pandas, NumPy, matplotlib, seaborn,
-scikit-learn, **xgboost** e **imbalanced-learn**. Las figuras se guardan en
+`main.ipynb` se ejecuta de principio a fin desde esta carpeta (unos 5 minutos,
+casi todos en la búsqueda de hiperparámetros). El entorno está descrito en
+[`environment.yml`](environment.yml) (conda) y [`requirements.txt`](requirements.txt)
+(pip): Python 3.12 con pandas, NumPy, matplotlib, seaborn, scikit-learn 1.10,
+xgboost 3.4 e imbalanced-learn 0.14. Las figuras se guardan en
 [`figures/`](figures/).
+
+```bash
+conda env create -f environment.yml
+conda activate dsmlia
+jupyter nbconvert --to notebook --execute --inplace main.ipynb
+```
+
+**En Google Colab** basta con abrir el notebook: instala lo que falte y busca
+el CSV junto al notebook, en `/content` o en Drive; si no lo encuentra, abre el
+cuadro para subirlo. Por eso la carpeta de entrega incluye el CSV.
 
 | Sección | Contenido |
 |---|---|
@@ -44,11 +56,11 @@ scikit-learn, **xgboost** e **imbalanced-learn**. Las figuras se guardan en
 | 2. EDA vs. target | Tasa de default por categoría y distribución de numéricas por clase |
 | 3. Partición y preprocesamiento | 80/20 estratificado y `ColumnTransformer` |
 | 4. Modelamiento comparativo | Grilla de hiperparámetros, 6 configuraciones (3 algoritmos × con/sin SMOTE) y chequeo de separabilidad |
-| 5. SMOTE vs. umbral | Costo 14·FN + FP con probabilidades *out-of-fold*, estrategias A–D |
+| 5. SMOTE vs. umbral | Costo 14·FN + FP con probabilidades *out-of-fold*, estrategias A a D |
 | 6. Selección | Filtro por ROC-AUC + mínimo costo; umbral de máximo F1 vs. mínimo costo |
 | 7. Evaluación final | Test usado una sola vez; comparación con aprobar a todos, rechazar a todos y una regla manual |
 | 8. Interpretación | Importancia por permutación y coeficientes estandarizados |
-| 9. Conclusiones | Recomendación, limitaciones y verificación del enunciado |
+| 9. Conclusiones | Recomendación y limitaciones |
 
 ## Resultados
 
@@ -58,7 +70,7 @@ scikit-learn, **xgboost** e **imbalanced-learn**. Las figuras se guardan en
 |---|---:|---:|---:|---:|---:|
 | **Regresión Logística** | **0.9999** | **0.33** | **0** | **64** | **64** |
 | Regresión Logística + SMOTE | 0.9999 | 0.54 | 2 | 38 | 66 |
-| XGBoost | 0.9985 | 0.185 | 5 | 261 | 331 |
+| XGBoost | 0.9984 | 0.16 | 3 | 286 | 328 |
 | Random Forest | 0.9958 | 0.215 | 13 | 390 | 572 |
 
 **Prueba final (2,000 clientes, usado una sola vez):**
@@ -92,11 +104,19 @@ scikit-learn, **xgboost** e **imbalanced-learn**. Las figuras se guardan en
    umbral si cambian los costos o la tasa de default.
 
 **Limitación principal:** el ahorro de 99.8 % frente a aprobar a todos se debe
-a un target casi sin ruido; en una cartera real el ROC-AUC de scoring suele
-estar entre 0.70 y 0.85.
+a un target casi sin ruido; en una cartera real el ROC-AUC de un scoring es
+bastante menor.
 
 ## Entregables
 
+La carpeta [`entrega/`](entrega/) contiene lo que se sube al campus, con el
+nombre que pide el docente:
+
+- `tarea5_porrasvictor.ipynb`: copia ejecutada de `main.ipynb`.
+- `dataset_riesgo_crediticio_10k.csv`: los datos, para que el notebook corra en
+  Colab sin ajustar rutas.
+- `environment.yml` y `requirements.txt`: el entorno.
+
 - [x] Notebook ejecutado: [`main.ipynb`](main.ipynb)
-- [x] Figuras: [`figures/`](figures/)
-- [x] Enunciado transcrito: [`enunciado.md`](enunciado.md)
+- [x] Carpeta de entrega: [`entrega/`](entrega/)
+- [ ] Subir la carpeta `entrega/` al campus

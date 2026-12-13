@@ -1,0 +1,24 @@
+# Ambiente para ejecutar tarea5_porrasvictor.ipynb (Tarea 05, riesgo crediticio)
+#   conda env create -f environment.yml
+#   conda activate dsmlia
+#   jupyter nbconvert --to notebook --execute --inplace tarea5_porrasvictor.ipynb
+# En Google Colab no hace falta: el notebook instala lo que falte y pide el CSV si no lo encuentra.
+name: dsmlia
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - notebook
+  - jupyter
+  - ipykernel
+  - nbconvert
+  - pip
+  - pip:
+      - pandas==2.3.3
+      - numpy==2.3.5
+      - scipy==1.16.3
+      - matplotlib==3.10.0
+      - seaborn==0.13.2
+      - scikit-learn==1.10.0
+      - xgboost==3.4.1
+      - imbalanced-learn==0.14.2
